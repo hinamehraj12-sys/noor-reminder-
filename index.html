@@ -11,7 +11,7 @@
 body{background:var(--bg);color:var(--txt);max-width:480px;margin:0 auto;padding-bottom:85px;min-height:100vh;border-x:1px solid var(--bdr)}
 .ar{font-family:'Amiri',serif;direction:rtl;line-height:2;font-size:23px;text-align:right;color:var(--green);margin:8px 0}
 
-/* Welcome Page */
+/* Welcome Screen */
 #welcome{position:fixed;inset:0;max-width:480px;margin:0 auto;background:linear-gradient(160deg,#FFFFFF 0%,#E6F4EE 100%);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
 .enter-btn{margin-top:25px;background:var(--green);color:#fff;border:none;padding:14px 38px;border-radius:30px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(13,92,62,0.25)}
 
@@ -105,20 +105,20 @@ nav button.active{color:var(--green)}
 
 <script>
 function openTab(id, b) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('nav button').forEach(function(n){ n.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
   b.classList.add('active');
 }
 
 function subTab(s, b) {
-  document.getElementById('s-names').style.display = s === 'names' ? 'grid' : 'none';
-  document.getElementById('s-habits').style.display = s === 'habits' ? 'block' : 'none';
-  document.querySelectorAll('.s-btn').forEach(x => x.classList.remove('active'));
+  document.getElementById('s-names').style.display = (s === 'names') ? 'grid' : 'none';
+  document.getElementById('s-habits').style.display = (s === 'habits') ? 'block' : 'none';
+  document.querySelectorAll('.s-btn').forEach(function(x){ x.classList.remove('active'); });
   b.classList.add('active');
 }
 
-// Daily Reminder
+// 1. Daily Reminder
 const reminders = [
   "“Indeed, with hardship comes ease.” (Quran 94:6) — Trust Allah’s timing.",
   "“So remember Me; I will remember you.” (Quran 2:152)",
@@ -127,13 +127,16 @@ const reminders = [
 ];
 document.getElementById('daily-rem').innerText = reminders[new Date().getDate() % reminders.length];
 
-// Srinagar Timings + Live Countdown
+// 2. Srinagar Prayer Timings + Countdown
 let pTimes = {Fajr:"06:04", Sunrise:"07:34", Dhuhr:"12:33", Asr:"15:14", Maghrib:"17:31", Isha:"19:01"};
+
 function f12(t) {
-  let parts = t.split(':');
-  let h = parseInt(parts[0], 10);
-  let m = parts[1];
-  return (h % 12 || 12) + ':' + m + ' ' + (h >= 12 ? 'PM' : 'AM');
+  const parts = t.split(':');
+  let h = parseInt(parts.at(0), 10);
+  const m = parts.at(1);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return h + ':' + m + ' ' + ampm;
 }
 
 function renderPrayers() {
@@ -152,33 +155,34 @@ function updateClock() {
   const ps = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
   let np = null, nt = null;
   for (let i = 0; i < ps.length; i++) {
-    let p = ps[i];
-    let parts = pTimes[p].split(':');
-    let dt = new Date();
-    dt.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+    const p = ps.at(i);
+    const parts = pTimes[p].split(':');
+    const dt = new Date();
+    dt.setHours(parseInt(parts.at(0), 10), parseInt(parts.at(1), 10), 0, 0);
     if (dt > now) { np = p; nt = dt; break; }
   }
   if (!np) {
     np = 'Fajr';
-    let parts = pTimes.Fajr.split(':');
+    const parts = pTimes.Fajr.split(':');
     nt = new Date();
     nt.setDate(nt.getDate() + 1);
-    nt.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+    nt.setHours(parseInt(parts.at(0), 10), parseInt(parts.at(1), 10), 0, 0);
   }
-  document.querySelectorAll('.row').forEach(r => r.classList.remove('active-p'));
-  let activeRow = document.getElementById('r-' + np);
+  document.querySelectorAll('.row').forEach(function(r){ r.classList.remove('active-p'); });
+  const activeRow = document.getElementById('r-' + np);
   if (activeRow) activeRow.classList.add('active-p');
   document.getElementById('next-p').innerText = np;
-  let df = nt - now;
-  let hh = String(Math.floor(df / 3600000)).padStart(2, '0');
-  let mm = String(Math.floor((df / 60000) % 60)).padStart(2, '0');
-  let ss = String(Math.floor((df / 1000) % 60)).padStart(2, '0');
+
+  const df = nt - now;
+  const hh = String(Math.floor(df / 3600000)).padStart(2, '0');
+  const mm = String(Math.floor((df / 60000) % 60)).padStart(2, '0');
+  const ss = String(Math.floor((df / 1000) % 60)).padStart(2, '0');
   document.getElementById('timer').innerText = '-' + hh + ':' + mm + ':' + ss;
 }
 updateClock();
 setInterval(updateClock, 1000);
 
 fetch('https://aladhan.com')
-.then(r => r.json()).then(d => {
+.then(function(r){ return r.json(); })
+.then(function(d){
   const t = d.data.timings, h = d.data.date.hijri;
-  document.getElementById('hijri').innerText = h.day + ' ' + h.month.en + ' ' + h.year + ' AH • ' + d.data.date.readable;
