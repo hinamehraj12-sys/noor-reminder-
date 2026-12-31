@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -37,14 +37,4 @@
 <audio id="az" src="https://islamcan.com"></audio>
 <div class="nav"><button class="on" onclick="g(1,this)">🕌 Salah</button><button onclick="g(2,this)">📿 Adhkar</button><button onclick="g(3,this)">🧭 Qibla & Support</button></div>
 <script>
-let t=0,p=0;function g(n,b){document.querySelectorAll('.t').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));document.getElementById('t'+n).classList.add('on');b.classList.add('on')}
-function az(){let a=document.getElementById('az');p?(a.pause(),a.currentTime=0,p=0):(a.play(),p=1)}
-const c=new adhan.Coordinates(34.0837,74.7973),pr=adhan.CalculationMethod.Karachi();pr.madhab=adhan.Madhab.Hanafi;
-function up(){const now=new Date(),pt=new adhan.PrayerTimes(c,now,pr);let nx=pt.nextPrayer(),nt=pt.timeForPrayer(nx);
-if(nx==='none'||!nt){nt=new adhan.PrayerTimes(c,new Date(now.getTime()+864e5),pr).fajr;nx='fajr'}
-document.getElementById('nn').innerText=nx.toUpperCase();const d=Math.max(0,nt-now);
-document.getElementById('cd').innerText=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(x=>String(x).padStart(2,'0')).join(':');
-document.getElementById('pl').innerHTML=[['Fajr',pt.fajr],['Dhuhr',pt.dhuhr],['Asr',pt.asr],['Maghrib',pt.maghrib],['Isha',pt.isha]].map(([n,tm])=>`<div class="card ${n.toLowerCase()===nx?'nx':''}"><b>${n}</b><div><b>${tm.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</b> <button onclick="az()" style="border:none;background:none;font-size:18px">🔊</button></div></div>`).join('')}
-up();setInterval(up,1000);
-</script></body></html>
-
+let t=0,p=0;function g(n,b)
