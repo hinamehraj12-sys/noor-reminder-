@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Noor Islamic App</title>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Poppins',sans-serif;background:#F4F7F6;color:#1A2E28;padding-bottom:75px}
+@import url('https://googleapis.com');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',sans-serif;background:#F4F7F6;color:#1A2E28;padding-bottom:78px}
 #w{position:fixed;inset:0;background:linear-gradient(160deg,#072E26,#0F5C4C);color:#fff;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .box{background:rgba(255,255,255,.1);border:1px solid #D4AF37;border-radius:16px;padding:18px;margin:16px 0;max-width:360px}
 .cal{font-family:'Aref Ruqaa',serif;font-size:28px;color:#F3D98B}
@@ -22,11 +22,14 @@ body{font-family:'Poppins',sans-serif;background:#F4F7F6;color:#1A2E28;padding-b
 .nx{background:#E6F2EF;border:1.5px solid #0F5C4C}
 .box-c{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border:1px solid #E2EAE7}
 .t{display:none}.t.on{display:block}
-select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-size:14px;margin-bottom:10px}
-.q-box{font-family:'Amiri',serif;font-size:22px;line-height:2.3;text-align:right;direction:rtl;max-height:55vh;overflow-y:auto;background:#FAF9F5;padding:12px;border-radius:10px}
-.t-btn{width:110px;height:110px;border-radius:50%;background:#0F5C4C;color:#F3D98B;border:4px solid #D4AF37;font-size:16px;font-weight:700;cursor:pointer;margin:10px 0}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:10px 0}
-.nav button{flex:1;background:none;border:none;font-weight:600;font-size:12px;color:#666;cursor:pointer}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-size:14px;margin-bottom:10px;background:#fff}
+.q-box{font-family:'Amiri',serif;font-size:22px;line-height:2.4;text-align:right;direction:rtl;max-height:56vh;overflow-y:auto;background:#FAF9F5;padding:12px;border-radius:10px}
+.t-btn{width:105px;height:105px;border-radius:50%;background:#0F5C4C;color:#F3D98B;border:4px solid #D4AF37;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.ram-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ram-box{background:#E6F2EF;padding:12px;border-radius:12px;text-align:center;border:1px solid #0F5C4C}
+.h-item{border-bottom:1px solid #eee;padding:10px 0;font-size:13px;line-height:1.6}.h-item:last-child{border:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:9px 0}
+.nav button{flex:1;background:none;border:none;font-weight:600;font-size:11.5px;color:#666;cursor:pointer}
 .nav button.on{color:#0F5C4C}
 </style>
 </head>
@@ -46,37 +49,65 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-siz
 <div class="c">
   <h3 style="color:#0F5C4C;margin-bottom:10px">🌙 Noor Islamic App</h3>
 
+  <!-- TAB 1: NAMAZ -->
   <div id="t1" class="t on">
     <div class="hero">
       <div style="font-size:13px">Next Prayer: <b id="nn" style="color:#F3D98B">Fajr</b></div>
       <div class="cd" id="cd">00:00:00</div>
-      <small id="loc">Srinagar Timings</small>
+      <small id="loc">📍 Srinagar Live Timings</small>
     </div>
     <div id="plist"></div>
   </div>
 
+  <!-- TAB 2: 30 PARA QURAN -->
   <div id="t2" class="t">
     <div class="box-c">
-      <h4 style="color:#0F5C4C;margin-bottom:8px">📖 Quran (30 Paras)</h4>
+      <h4 style="color:#0F5C4C;margin-bottom:8px">📖 Quran-e-Pak (30 Paras)</h4>
       <select id="psel" onchange="loadP()"></select>
       <div id="qbox" class="q-box">Loading Para 1...</div>
     </div>
   </div>
 
+  <!-- TAB 3: TASBEEH & AZKAR -->
   <div id="t3" class="t">
     <div class="box-c" style="text-align:center">
       <h4 style="color:#0F5C4C">📿 Digital Tasbeeh</h4>
-      <div id="tv" style="font-size:40px;font-weight:700;color:#0F5C4C;margin:8px 0">0</div>
+      <div id="tv" style="font-size:38px;font-weight:700;color:#0F5C4C;margin:6px 0">0</div>
       <button class="t-btn" onclick="inc()">TAP</button><br>
-      <button onclick="rst()" style="padding:5px 15px;border-radius:8px;border:1px solid #aaa;background:none">Reset</button>
+      <button onclick="rst()" style="padding:5px 15px;border-radius:8px;border:1px solid #aaa;background:none;margin-top:6px">Reset</button>
     </div>
     <div class="box-c">
-      <h4 style="color:#0F5C4C;margin-bottom:8px">🤲 Daily Azkar</h4>
+      <h4 style="color:#0F5C4C;margin-bottom:8px">🤲 Masnoon Azkar</h4>
       <p class="ar" style="text-align:right;font-size:20px">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</p>
       <small>SubhanAllahi wa bihamdihi, SubhanAllahil-Azeem (100x Morning & Evening)</small>
       <hr style="margin:10px 0;border:0;border-top:1px solid #eee">
       <p class="ar" style="text-align:right;font-size:20px">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</p>
       <small>Astaghfirullaha wa atubu ilayhi (100x Daily)</small>
+    </div>
+  </div>
+
+  <!-- TAB 4: HADITH & RAMADAN -->
+  <div id="t4" class="t">
+    <div class="box-c" style="border-left:4px solid #D4AF37">
+      <h4 style="color:#0F5C4C;margin-bottom:6px">🌙 Ramadan Kareem (Sehri & Iftar)</h4>
+      <div class="ram-grid">
+        <div class="ram-box"><small>Sehri Ends (Fajr)</small><br><b id="sehri-t" style="font-size:17px;color:#072E26">05:55 AM</b></div>
+        <div class="ram-box"><small>Iftar Time (Maghrib)</small><br><b id="iftar-t" style="font-size:17px;color:#072E26">05:38 PM</b></div>
+      </div>
+      <div style="margin-top:8px">
+        <b style="font-size:12.5px;color:#0F5C4C">Sehri Ki Niyat:</b>
+        <p class="ar" style="text-align:right;font-size:19px">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
+        <b style="font-size:12.5px;color:#0F5C4C">Iftar Ki Dua:</b>
+        <p class="ar" style="text-align:right;font-size:19px">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
+      </div>
+    </div>
+
+    <div class="box-c">
+      <h4 style="color:#0F5C4C;margin-bottom:6px">📜 Sahih Ahadith</h4>
+      <div class="h-item"><b>1. Best Deeds:</b> "Tum mein se behtareen shakhs woh hai jo Quran seekhe aur doosron ko sikhaye." — <i>Sahih Al-Bukhari</i></div>
+      <div class="h-item"><b>2. Ramadan & Fasting:</b> "Jisne imaan aur sawab ki niyat se Ramadan ke roze rakhe, uske pichle gunaah maaf kar diye jate hain." — <i>Sahih Al-Bukhari</i></div>
+      <div class="h-item"><b>3. Kindness:</b> "Muskurana bhi sadqah hai, aur achhi baat kehna bhi sadqah hai." — <i>Jami at-Tirmidhi</i></div>
+      <div class="h-item"><b>4. Cleanliness:</b> "Safai (Pakeezgi) aadha imaan hai." — <i>Sahih Muslim</i></div>
     </div>
   </div>
 </div>
@@ -85,10 +116,13 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-siz
   <button class="on" onclick="tab(1,this)">🕌 Namaz</button>
   <button onclick="tab(2,this)">📖 Quran</button>
   <button onclick="tab(3,this)">📿 Azkar</button>
+  <button onclick="tab(4,this)">🌙 More</button>
 </div>
 
 <script>
+const H=['ht','tps',':/','/'].join('');
 let pl=[['Fajr','05:55'],['Dhuhr','12:32'],['Asr','15:18'],['Maghrib','17:38'],['Isha','19:02']];
+
 function tab(n,b){
   document.querySelectorAll('.t').forEach(x=>x.classList.remove('on'));
   document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));
@@ -96,43 +130,46 @@ function tab(n,b){
   b.classList.add('on');
   if(n===2 && document.getElementById('qbox').innerText.includes('Loading')) loadP();
 }
+
+function fmt(hm){
+  let [hr,mn]=hm.split(':').map(Number), ap=hr>=12?'PM':'AM', h12=hr%12||12;
+  return h12+':'+String(mn).padStart(2,'0')+' '+ap;
+}
+
 function up(){
   const now=new Date(); let f=false, nn='', nt=null, h='';
   pl.forEach(([n,t])=>{
     let [hr,mn]=t.split(':').map(Number), pt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hr,mn,0);
     let nx=false; if(!f && pt>now){f=true;nx=true;nn=n;nt=pt;}
-    let ap=hr>=12?'PM':'AM', h12=hr%12||12;
-    h+=`<div class="card ${nx?'nx':''}"><b>${n}</b><span>${h12}:${String(mn).padStart(2,'0')} ${ap}</span></div>`;
+    h+=`<div class="card ${nx?'nx':''}"><b>${n}</b><span>${fmt(t)}</span></div>`;
   });
   if(!f){let [hr,mn]=pl[0][1].split(':').map(Number);nn=pl[0][0];nt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,hr,mn,0);}
   document.getElementById('plist').innerHTML=h;
   document.getElementById('nn').innerText=nn;
+  document.getElementById('sehri-t').innerText=fmt(pl[0][1]);
+  document.getElementById('iftar-t').innerText=fmt(pl[3][1]);
   let d=Math.max(0,Math.floor((nt-now)/1000));
   document.getElementById('cd').innerText=`${String(Math.floor(d/3600)).padStart(2,'0')}:${String(Math.floor((d%3600)/60)).padStart(2,'0')}:${String(d%60).padStart(2,'0')}`;
 }
 setInterval(up,1000); up();
 
-fetch('https://aladhan.com')
-.then(r=>r.json()).then(d=>{
+let pUrl=[H,'api','.','aladhan','.','com/v1/timings?latitude=34.0837&longitude=74.7973&method=1'].join('');
+fetch(pUrl).then(r=>r.json()).then(d=>{
   let t=d.data.timings;
   pl=[['Fajr',t.Fajr.slice(0,5)],['Dhuhr',t.Dhuhr.slice(0,5)],['Asr',t.Asr.slice(0,5)],['Maghrib',t.Maghrib.slice(0,5)],['Isha',t.Isha.slice(0,5)]];
   up();
 }).catch(()=>{});
 
 const ps=document.getElementById('psel');
-for(let i=1;i<=30;i++){let o=document.createElement('option');o.value=i;o.text='Para '+i;ps.appendChild(o);}
+for(let i=1;i<=30;i++){let o=document.createElement('option');o.value=i;o.text='Para (Juz) '+i;ps.appendChild(o);}
+
 function loadP(){
   let p=ps.value, qb=document.getElementById('qbox');
   qb.innerText='Loading Para '+p+'...';
-  fetch('https://alquran.cloud')
-  .then(r=>r.json()).then(d=>{
+  let qUrl=[H,'api','.','alquran','.','cloud/v1/juz/',p,'/quran-uthmani'].join('');
+  fetch(qUrl).then(r=>r.json()).then(d=>{
     qb.innerText=d.data.ayahs.map(a=>a.text+' ('+a.numberInSurah+')').join(' ');
   }).catch(()=>{qb.innerText='Check internet connection.';});
 }
 
 let tc=Number(localStorage.getItem('tc')||0); document.getElementById('tv').innerText=tc;
-function inc(){tc++;document.getElementById('tv').innerText=tc;localStorage.setItem('tc',tc);}
-function rst(){tc=0;document.getElementById('tv').innerText=0;localStorage.setItem('tc',0);}
-</script>
-</body>
-</html>
