@@ -6,20 +6,20 @@
 <style>
 :root{--bg:#F4F9F6;--c:#FFF;--g:#0D5C3E;--gl:#E6F4EE;--t:#1E293B;--m:#64748B;--b:#D1E5DC}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:var(--bg);color:var(--t);max-width:480px;margin:0 auto;padding-bottom:80px;border-x:1px solid var(--b)}
-.ar{font-family:serif;direction:rtl;font-size:21px;text-align:right;color:var(--g);margin:6px 0;line-height:1.8}
+body{background:var(--bg);color:var(--t);max-width:480px;margin:0 auto;padding-bottom:75px;border-x:1px solid var(--b)}
+.ar{font-family:serif;direction:rtl;font-size:21px;text-align:right;color:var(--g);margin:5px 0;line-height:1.7}
 #w{position:fixed;inset:0;max-width:480px;margin:0 auto;background:linear-gradient(#FFF,#E6F4EE);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
-.btn{margin-top:18px;background:var(--g);color:#fff;border:none;padding:12px 30px;border-radius:25px;font-size:15px;font-weight:700}
-header{background:var(--g);color:#fff;padding:16px;border-radius:0 0 18px 18px;display:flex;justify-content:space-between;align-items:center}
+.btn{margin-top:16px;background:var(--g);color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer}
+header{background:var(--g);color:#fff;padding:15px;border-radius:0 0 18px 18px;display:flex;justify-content:space-between;align-items:center}
 .tab{display:none;padding:14px}.tab.act{display:block}
-.hero{background:var(--g);color:#fff;border-radius:16px;padding:18px;text-align:center;margin-bottom:12px}
+.hero{background:var(--g);color:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:10px}
 .card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;align-items:center}
 .row.on{border:2px solid var(--g);background:var(--gl)}
 .tag{background:var(--gl);color:var(--g);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:4px}
-.tap{width:110px;height:110px;border-radius:50%;background:var(--g);color:#fff;border:4px solid #A7F3D0;font-size:18px;font-weight:700;margin:10px 0}
+.tap{width:105px;height:105px;border-radius:50%;background:var(--g);color:#fff;border:4px solid #A7F3D0;font-size:18px;font-weight:700;margin:8px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-nav{position:fixed;bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:10px 0}
+nav{position:fixed;bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:9px 0}
 nav button{background:none;border:none;color:var(--m);font-size:11px;font-weight:700}
 nav button.act{color:var(--g)}
 </style>
@@ -29,7 +29,7 @@ nav button.act{color:var(--g)}
 <div id="w">
   <div class="ar" style="text-align:center;font-size:28px">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
   <h1 style="color:var(--g);margin-top:8px">Noor ☪</h1>
-  <p style="color:var(--m);font-size:13px;margin-top:6px">Srinagar Namaz, 20 Hadith, Azkar & 99 Names</p>
+  <p style="color:var(--m);font-size:13px;margin-top:6px">Srinagar Namaz, Ramadan, Azkar & 99 Names</p>
   <button class="btn" onclick="document.getElementById('w').style.display='none'">Enter App →</button>
 </div>
 
@@ -37,19 +37,24 @@ nav button.act{color:var(--g)}
 
 <div id="t1" class="tab act">
   <div class="hero">
-    <div style="font-size:11px;opacity:.8">NEXT PRAYER</div>
+    <div style="font-size:11px;opacity:.85">NEXT PRAYER</div>
     <div id="np" style="font-size:26px;font-weight:700;margin:2px 0">Maghrib</div>
     <div id="tm" style="font-size:20px;font-weight:700;color:#A7F3D0">00:00:00</div>
   </div>
-  <div class="card" style="border-left:4px solid var(--g)"><span class="tag">✨ Daily Reminder</span><p id="rem" style="font-size:13px"></p></div>
-  <div class="card row"><div><small style="color:var(--m)">Sehri</small><br><b style="color:var(--g)">6:04 AM</b></div><div style="text-align:right"><small style="color:var(--m)">Iftar</small><br><b style="color:var(--g)">5:31 PM</b></div></div>
+  <div class="card" style="border-left:4px solid var(--g)"><span class="tag">✨ Daily Reminder</span><p style="font-size:13px">“Indeed, with hardship comes ease.” (Quran 94:6)</p></div>
+  <div class="card row">
+    <div><small style="color:var(--m)">🌙 Ramadan Sehri</small><br><b style="color:var(--g)">6:04 AM</b></div>
+    <div style="text-align:right"><small style="color:var(--m)">🌇 Ramadan Iftar</small><br><b style="color:var(--g)">5:31 PM</b></div>
+  </div>
+  <div class="card row">
+    <span>🔔 <b>Azan Reminder</b></span>
+    <button id="azb" class="btn" style="margin:0;padding:6px 14px;font-size:12px" onclick="togAz()">OFF</button>
+  </div>
   <h4 style="color:var(--g);margin:10px 0 8px">Srinagar Prayer Times</h4>
   <div id="pl"></div>
 </div>
 
-<div id="t2" class="tab"><h4 style="color:var(--g);margin-bottom:10px">20 Sahih Hadith</h4><div id="hl"></div></div>
-
-<div id="t3" class="tab">
+<div id="t2" class="tab">
   <div class="card" style="text-align:center">
     <b style="color:var(--g)">Digital Tasbeeh</b>
     <div id="cnt" style="font-size:40px;font-weight:700;color:var(--g)">0</div>
@@ -59,7 +64,7 @@ nav button.act{color:var(--g)}
   <h4 style="color:var(--g);margin:10px 0 8px">Daily Azkar</h4><div id="al"></div>
 </div>
 
-<div id="t4" class="tab">
+<div id="t3" class="tab">
   <div style="display:flex;gap:8px;margin-bottom:10px">
     <button class="btn" style="margin:0;flex:1;padding:8px;font-size:12px" onclick="document.getElementById('nl').style.display='grid';document.getElementById('hbl').style.display='none'">99 Names</button>
     <button class="btn" style="margin:0;flex:1;padding:8px;font-size:12px;background:var(--gl);color:var(--g)" onclick="document.getElementById('nl').style.display='none';document.getElementById('hbl').style.display='block'">Daily Habits</button>
@@ -70,16 +75,18 @@ nav button.act{color:var(--g)}
 
 <nav>
   <button class="act" onclick="go('t1',this)">🕌<br>Namaz</button>
-  <button onclick="go('t2',this)">📜<br>20 Hadith</button>
-  <button onclick="go('t3',this)">📿<br>Azkar</button>
-  <button onclick="go('t4',this)">✨<br>More</button>
+  <button onclick="go('t2',this)">📿<br>Azkar</button>
+  <button onclick="go('t3',this)">✨<br>More</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id),mk=(t,c,x)=>{let e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function go(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));$(id).classList.add('act');b.classList.add('act')}
 
-$('rem').textContent="“Indeed, with hardship comes ease.” (Quran 94:6)";
+let azOn=localStorage.getItem('az')==='1';
+function upAz(){$('azb').textContent=azOn?'ON 🔔':'OFF';$('azb').style.background=azOn?'var(--g)':'#94A3B8'}
+function togAz(){azOn=!azOn;localStorage.setItem('az',azOn?'1':'0');upAz();if(azOn)alert('Azan Reminder Enabled for Srinagar!')}
+upAz();
 
 const pt=[{n:"Fajr",h:6,m:4,s:"6:04 AM"},{n:"Sunrise",h:7,m:34,s:"7:34 AM"},{n:"Dhuhr",h:12,m:33,s:"12:33 PM"},{n:"Asr",h:15,m:14,s:"3:14 PM"},{n:"Maghrib",h:17,m:31,s:"5:31 PM"},{n:"Isha",h:19,m:1,s:"7:01 PM"}];
 pt.forEach(p=>{let r=mk('div','card row');r.id='p-'+p.n;r.appendChild(mk('b','',p.n));let b=mk('b','',p.s);b.style.color='var(--g)';r.appendChild(b);$('pl').appendChild(r)});
@@ -89,17 +96,42 @@ function tick(){
   for(let p of pt){if(p.n==='Sunrise')continue;let d=new Date();d.setHours(p.h,p.m,0,0);if(d>now){np=p;nt=d;break}}
   document.querySelectorAll('.row').forEach(x=>x.classList.remove('on'));if($('p-'+np.n))$('p-'+np.n).classList.add('on');
   $('np').textContent=np.n;let df=nt-now;
+  if(azOn&&df<1000&&df>0)alert('It is time for '+np.n+' Prayer in Srinagar!');
   $('tm').textContent='-'+String(Math.floor(df/36e5)).padStart(2,'0')+':'+String(Math.floor(df/6e4%60)).padStart(2,'0')+':'+String(Math.floor(df/1e3%60)).padStart(2,'0');
 }
 tick();setInterval(tick,1000);
-
-const hd="إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ|Actions are judged by intentions.|Bukhari 1;خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ|Best among you learn Quran and teach it.|Bukhari 5027;الدِّينُ النَّصِيحَةُ|Religion is sincerity.|Muslim 55;لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ|Love for your brother what you love for yourself.|Bukhari 13;الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ|A good word is charity.|Bukhari 2989;تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ|Smiling at your brother is charity.|Tirmidhi 1956;مَنْ صَمَتَ نَجَا|Whoever remains silent is saved.|Tirmidhi 2501;الطُّهُورُ شَطْرُ الإِيمَانِ|Cleanliness is half of faith.|Muslim 223;لَا تَغْضَبْ|Do not become angry.|Bukhari 6116;مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ|He who shows no mercy will be shown none.|Bukhari 6013;الدُّعَاءُ هُوَ الْعِبَادَةُ|Dua is the essence of worship.|Tirmidhi 3372;يَسِّرُوا وَلاَ تُعَسِّرُوا|Make things easy and not difficult.|Bukhari 69;مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا|Seeking knowledge eases path to Paradise.|Muslim 2699;الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ|A Muslim keeps others safe from tongue and hand.|Bukhari 10;اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ|Fear Allah wherever you are.|Tirmidhi 1987;إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ|Allah is Beautiful and loves beauty.|Muslim 91;مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ|Charity never decreases wealth.|Muslim 2588;أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا|Most beloved deeds are those done consistently.|Bukhari 6464;الْغِنَى غِنَى النَّفْسِ|True richness is richness of the soul.|Bukhari 6446;الدُّنْيَا سِجْنُ الْمُؤْمِنِ|This world is a prison for the believer.|Muslim 2956".split(';');
-hd.forEach((x,i)=>{let p=x.split('|'),c=mk('div','card');c.appendChild(mk('span','tag','Hadith #'+(i+1)));c.appendChild(mk('div','ar',p.at(0)));c.appendChild(mk('p','',p.at(1)));let s=mk('small','',p.at(2));s.style.color='var(--g)';c.appendChild(s);$('hl').appendChild(c)});
 
 let c=+(localStorage.getItem('tc')||0);$('cnt').textContent=c;
 function addT(){$('cnt').textContent=++c;localStorage.setItem('tc',c)}
 function rstT(){c=0;$('cnt').textContent=0;localStorage.setItem('tc',0)}
 
-const az="Protection (3x)|بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ|In the Name of Allah, nothing can cause harm.;Istighfar|أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ|I seek forgiveness from Allah and repent to Him.;Contentment (3x)|رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا|I am pleased with Allah as my Lord and Islam as my religion.".split(';');
+const az=[
+  "Protection (3x)|بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ|In the Name of Allah, nothing can cause harm.",
+  "Istighfar|أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ|I seek forgiveness from Allah and repent to Him.",
+  "Contentment (3x)|رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا|I am pleased with Allah as my Lord and Islam as my religion."
+];
 az.forEach(x=>{let p=x.split('|'),d=mk('div','card');d.appendChild(mk('span','tag',p.at(0)));d.appendChild(mk('div','ar',p.at(1)));d.appendChild(mk('p','',p.at(2)));$('al').appendChild(d)});
 
+const nm=(
+  "الرَّحْمَنُ|Ar-Rahman|Most Gracious,الرَّحِيمُ|Ar-Raheem|Most Merciful,الْمَلِكُ|Al-Malik|The King," +
+  "الْقُدُّوسُ|Al-Quddus|Most Sacred,السَّلَامُ|As-Salam|Source of Peace,الْمُؤْمِنُ|Al-Mu'min|Guardian of Faith," +
+  "الْمُهَيْمِنُ|Al-Muhaymin|The Protector,الْعَزِيزُ|Al-Aziz|The Almighty,الْجَبَّارُ|Al-Jabbar|The Compeller," +
+  "الْمُتَكَبِّرُ|Al-Mutakabbir|The Supreme,الْخَالِقُ|Al-Khaliq|The Creator,الْبَارِئُ|Al-Bari|The Evolver," +
+  "الْمُصَوِّرُ|Al-Musawwir|The Fashioner,الْغَفَّارُ|Al-Ghaffar|Great Forgiver,الْقَهَّارُ|Al-Qahhar|All-Prevailing," +
+  "الْوَهَّابُ|Al-Wahhab|Supreme Bestower,الرَّزَّاقُ|Ar-Razzaq|The Provider,الْفَتَّاحُ|Al-Fattah|Supreme Opener," +
+  "الْعَلِيمُ|Al-Alim|All-Knowing,الْقَابِضُ|Al-Qabid|The Withholder,الْبَاسِطُ|Al-Basit|The Extender," +
+  "الْخَافِضُ|Al-Khafid|The Reducer,الرَّافِعُ|Ar-Rafi|The Exalter,الْمُعِزُّ|Al-Mu'izz|The Honourer," +
+  "الْمُذِلُّ|Al-Muzil|The Dishonourer,السَّمِيعُ|As-Sami|All-Hearing,الْبَصِيرُ|Al-Basir|All-Seeing," +
+  "الْحَكَمُ|Al-Hakam|Impartial Judge,الْعَدْلُ|Al-Adl|Utterly Just,اللَّطِيفُ|Al-Latif|Subtle One," +
+  "الْخَبِيرُ|Al-Khabir|All-Aware,الْحَلِيمُ|Al-Halim|Most Forbearing,الْعَظِيمُ|Al-Azim|The Magnificent," +
+  "الْغَفُورُ|Al-Ghafur|Great Forgiver,الشَّكُورُ|Ash-Shakur|Most Appreciative,الْعَلِيُّ|Al-Ali|Most High," +
+  "الْكَبِيرُ|Al-Kabir|Most Great,الْحَفِيظُ|Al-Hafiz|The Preserver,الْمُقِيتُ|Al-Muqit|The Sustainer," +
+  "الْحَسِيبُ|Al-Hasib|The Reckoner,الْجَلِيلُ|Al-Jalil|The Majestic,الْكَرِيمُ|Al-Karim|Most Generous," +
+  "الرَّقِيبُ|Ar-Raqib|The Watchful,الْمُجِيبُ|Al-Mujib|Responsive One,الْوَاسِعُ|Al-Wasi|All-Encompassing," +
+  "الْحَكِيمُ|Al-Hakim|All-Wise,الْوَدُودُ|Al-Wadud|Most Loving,الْمَجِيدُ|Al-Majid|The Glorious," +
+  "الْبَاعِثُ|Al-Ba'ith|The Resurrector,الشَّهِيدُ|Ash-Shahid|All-Witnessing,الْحَقُّ|Al-Haqq|Absolute Truth," +
+  "الْوَكِيلُ|Al-Wakil|The Trustee,الْقَوِيُّ|Al-Qawiyy|All-Strong,الْمَتِينُ|Al-Matin|The Firm One," +
+  "الْوَلِيُّ|Al-Waliyy|Protecting Associate,الْحَمِيدُ|Al-Hamid|Praiseworthy,الْمُحْصِي|Al-Muhsi|All-Enumerating," +
+  "الْمُبْدِئُ|Al-Mubdi|The Originator,الْمُعِيدُ|Al-Mu'id|The Restorer,الْمُحْيِي|Al-Muhyi|Giver of Life," +
+  "الْمُمِيتُ|Al-Mumit|Creator of Death,الْحَيُّ|Al-Hayy|Ever-Living,الْقَيُّومُ|Al-Qayyum|The Sustainer," +
+  "الْوَاجِدُ|Al-Wajid|The Perceiver,الْمَاجِدُ|Al-Majid|The Illustrious,الْوَاحِدُ|Al-Wahid|The One," +
