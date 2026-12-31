@@ -1,147 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Noor Islamic App</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:sans-serif;background:#F4F7F6;color:#1A2E28;padding-bottom:78px}
-#w{position:fixed;inset:0;background:linear-gradient(160deg,#072E26,#0F5C4C);color:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-.box{background:rgba(255,255,255,.1);border:1px solid #D4AF37;border-radius:16px;padding:18px;margin:16px 0;max-width:360px}
-.ar{font-size:21px;line-height:1.9;font-weight:700}
-.ur{font-size:15px;color:#F3D98B;margin:8px 0;line-height:1.8}
-.bg{background:#D4AF37;color:#072E26;border:none;padding:14px 36px;border-radius:30px;font-weight:700;font-size:16px;margin-top:12px;cursor:pointer}
-.c{max-width:460px;margin:0 auto;padding:14px}
-.hero{background:linear-gradient(135deg,#072E26,#0F5C4C);color:#fff;border-radius:16px;padding:18px;text-align:center;margin-bottom:12px;border-bottom:3px solid #D4AF37}
-.cd{font-size:32px;font-weight:700;color:#F3D98B;margin:4px 0}
-.card{background:#fff;border-radius:12px;padding:13px 15px;margin-bottom:8px;display:flex;justify-content:space-between;border:1px solid #E2EAE7}
-.nx{background:#E6F2EF;border:1.5px solid #0F5C4C}
-.box-c{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #E2EAE7}
-.h-card{background:#fff;border-radius:14px;padding:15px;margin-bottom:10px;border-left:4px solid #D4AF37;border-top:1px solid #E2EAE7;border-right:1px solid #E2EAE7;border-bottom:1px solid #E2EAE7}
-.h-ar{font-size:20px;line-height:1.9;text-align:right;direction:rtl;color:#072E26;font-weight:700;margin-bottom:6px}
-.h-tr{font-size:13.5px;line-height:1.55;color:#222;margin-bottom:4px}
-.t{display:none}.t.on{display:block}
-.t-btn{width:100px;height:100px;border-radius:50%;background:#0F5C4C;color:#F3D98B;border:4px solid #D4AF37;font-size:16px;font-weight:700;margin:8px 0;cursor:pointer}
-.grid99{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.nbox{background:#E6F2EF;padding:10px;border-radius:10px;text-align:center;border:1px solid #0F5C4C}
-input{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;margin:8px 0;font-size:14px}
-.btn-p{width:100%;padding:10px;border-radius:10px;border:none;background:#0F5C4C;color:#fff;font-weight:700;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:10px 0}
-.nav button{flex:1;background:none;border:none;font-weight:700;font-size:12px;color:#666;cursor:pointer}
-.nav button.on{color:#0F5C4C}
-</style>
-</head>
-<body>
-
-<div id="w">
-  <img src="Untitled design.png" onerror="this.style.display='none'" style="width:75px;height:75px;border-radius:16px;margin-bottom:8px">
-  <div class="ar" style="color:#F3D98B">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
-  <div class="box">
-    <div class="ar">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
-    <div class="ur">پس تم مجھے یاد رکھو، میں تمہیں یاد رکھوں گا، اور میرا شکر ادا کرو اور میری ناشکری نہ کرو۔</div>
-    <small>"So remember Me; I will remember you. And be grateful to Me and do not deny Me." (2:152)</small>
-  </div>
-  <button class="bg" onclick="document.getElementById('w').style.display='none'">Enter App</button>
-</div>
-
-<div class="c">
-  <h3 style="color:#0F5C4C;margin-bottom:10px">🌙 Noor Islamic App</h3>
-
-  <!-- TAB 1: NAMAZ -->
-  <div id="t1" class="t on">
-    <div class="hero">
-      <div>Next Prayer: <b id="nn" style="color:#F3D98B">Fajr</b></div>
-      <div class="cd" id="cd">00:00:00</div>
-      <small>📍 Srinagar Timings</small>
-    </div>
-    <div id="plist"></div>
-  </div>
-
-  <!-- TAB 2: 30 SAHIH HADITH -->
-  <div id="t2" class="t">
-    <h4 style="color:#0F5C4C;margin-bottom:10px">📜 30 Sahih Ahadith</h4>
-    <div id="hlist"></div>
-  </div>
-
-  <!-- TAB 3: TASBEEH & AZKAR -->
-  <div id="t3" class="t">
-    <div class="box-c" style="text-align:center">
-      <h4 style="color:#0F5C4C">📿 Digital Tasbeeh</h4>
-      <div id="tv" style="font-size:36px;font-weight:700;color:#0F5C4C;margin:6px 0">0</div>
-      <button class="t-btn" onclick="inc()">TAP</button><br>
-      <button onclick="rst()" style="padding:5px 15px;border-radius:8px;border:1px solid #aaa;background:none">Reset</button>
-    </div>
-    <div class="box-c">
-      <h4 style="color:#0F5C4C;margin-bottom:8px">🤲 Masnoon Azkar</h4>
-      <div class="h-ar" style="font-size:19px">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
-      <small>Glory be to Allah and all praise is due to Him, Glory be to Allah the Supreme (100x Morning & Evening)</small>
-      <hr style="margin:10px 0;border:0;border-top:1px solid #eee">
-      <div class="h-ar" style="font-size:19px">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</div>
-      <small>I seek the forgiveness of Allah and repent to Him (100x Daily)</small>
-      <hr style="margin:10px 0;border:0;border-top:1px solid #eee">
-      <div class="h-ar" style="font-size:19px">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
-      <small>O Allah, send blessings upon Muhammad ﷺ and upon the family of Muhammad ﷺ</small>
-    </div>
-  </div>
-
-  <!-- TAB 4: MORE (KALIMAS, 99 NAMES, ZAKAT) -->
-  <div id="t4" class="t">
-    <div class="box-c" style="border-left:4px solid #D4AF37">
-      <h4 style="color:#0F5C4C;margin-bottom:8px">☝️ Essential Kalimas</h4>
-      <div class="h-ar" style="font-size:18px">لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</div>
-      <small style="display:block;margin-bottom:10px"><b>1. Kalima Tayyibah:</b> There is none worthy of worship except Allah, and Muhammad ﷺ is the Messenger of Allah.</small>
-      <div class="h-ar" style="font-size:18px">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
-      <small><b>2. Kalima Shahadat:</b> I bear witness that none is worthy of worship except Allah, and Muhammad ﷺ is His servant and Messenger.</small>
-    </div>
-
-    <div class="box-c">
-      <h4 style="color:#0F5C4C">✨ Asma-ul-Husna (Names of Allah)</h4>
-      <div class="grid99">
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">الرَّحْمَنُ</div><b>Ar-Rahman</b><br><small>The Most Merciful</small></div>
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">الرَّحِيمُ</div><b>Ar-Raheem</b><br><small>The Bestower of Mercy</small></div>
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">الْمَلِكُ</div><b>Al-Malik</b><br><small>The Sovereign Lord</small></div>
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">الْقُدُّوسُ</div><b>Al-Quddus</b><br><small>The Absolutely Pure</small></div>
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">السَّلَامُ</div><b>As-Salam</b><br><small>The Source of Peace</small></div>
-        <div class="nbox"><div class="ar" style="font-size:19px;color:#0F5C4C">الْغَفَّارُ</div><b>Al-Ghaffar</b><br><small>The Great Forgiver</small></div>
-      </div>
-    </div>
-
-    <div class="box-c">
-      <h4 style="color:#0F5C4C">💰 Zakat Calculator (2.5%)</h4>
-      <input type="number" id="zamt" placeholder="Enter total savings (e.g. 100000)">
-      <button class="btn-p" onclick="calcZ()">Calculate Zakat</button>
-      <div id="zres" style="margin-top:10px;font-weight:700;text-align:center;color:#0F5C4C"></div>
-    </div>
-  </div>
-</div>
-
-<div class="nav">
-  <button class="on" onclick="tab(1,this)">🕌 Namaz</button>
-  <button onclick="tab(2,this)">📜 Hadith</button>
-  <button onclick="tab(3,this)">📿 Azkar</button>
-  <button onclick="tab(4,this)">✨ More</button>
-</div>
-
 <script>
-var pl=[{n:'Fajr',t:'07:35'},{n:'Dhuhr',t:'12:34'},{n:'Asr',t:'15:12'},{n:'Maghrib',t:'17:32'},{n:'Isha',t:'18:55'}];
 function tab(n,b){
   document.querySelectorAll('.t').forEach(function(x){x.classList.remove('on');});
   document.querySelectorAll('.nav button').forEach(function(x){x.classList.remove('on');});
   document.getElementById('t'+n).classList.add('on');
   b.classList.add('on');
 }
+
+var pl = new Array();
+pl.push({n:'Fajr',t:'07:35'});
+pl.push({n:'Dhuhr',t:'12:34'});
+pl.push({n:'Asr',t:'15:12'});
+pl.push({n:'Maghrib',t:'17:32'});
+pl.push({n:'Isha',t:'18:55'});
+
 function up(){
   var now=new Date(), f=false, nn='', nt=null, h='';
   for(var i=0;i<pl.length;i++){
-    var p=pl[i].t.split(':'), hr=Number(p[0]), mn=Number(p[1]);
+    var item=pl.at(i), p=item.t.split(':'), hr=Number(p.at(0)), mn=Number(p.at(1));
     var pt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hr,mn,0);
-    var nx=false; if(!f && pt>now){f=true;nx=true;nn=pl[i].n;nt=pt;}
+    var nx=false; if(!f && pt>now){f=true;nx=true;nn=item.n;nt=pt;}
     var ap=hr>=12?'PM':'AM', h12=hr%12||12;
-    h+='<div class="card '+(nx?'nx':'')+'"><b>'+pl[i].n+'</b><span>'+h12+':'+(mn<10?'0'+mn:mn)+' '+ap+'</span></div>';
+    h+='<div class="card '+(nx?'nx':'')+'"><b>'+item.n+'</b><span>'+h12+':'+(mn<10?'0'+mn:mn)+' '+ap+'</span></div>';
   }
-  if(!f){var p0=pl[0].t.split(':');nn=pl[0].n;nt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,Number(p0[0]),Number(p0[1]),0);}
+  if(!f){var p0=pl.at(0).t.split(':');nn=pl.at(0).n;nt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,Number(p0.at(0)),Number(p0.at(1)),0);}
   document.getElementById('plist').innerHTML=h;
   document.getElementById('nn').innerText=nn;
   var d=Math.max(0,Math.floor((nt-now)/1000)), hh=Math.floor(d/3600), mm=Math.floor((d%3600)/60), ss=d%60;
@@ -149,10 +30,53 @@ function up(){
 }
 setInterval(up,1000); up();
 
-var hd=[
-  {a:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',t:'The best among you are those who learn the Quran and teach it.',r:'Bukhari'},
-  {a:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',t:'Actions are judged only by intentions.',r:'Bukhari & Muslim'},
-  {a:'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',t:'Smiling in the face of your brother is charity.',r:'Tirmidhi'},
-  {a:'الطُّهُورُ شَطْرُ الْإِيمَانِ',t:'Cleanliness and purity are half of faith.',r:'Muslim'},
-  {a:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا',t:'The best among you are those who have the best manners.',r:'Bukhari'},
-  {a:'مَنْ لَا يَرْحَمُ لَا يُرْحَمُ',t:'He who does not show mercy will not be shown mercy.',r:'Bukhari'},
+var hbox=document.getElementById('hlist');
+var hadithRaw = [
+  "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ|The best among you are those who learn the Quran and teach it.|Bukhari",
+  "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ|Actions are judged only by intentions.|Bukhari & Muslim",
+  "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ|Smiling in the face of your brother is charity.|Tirmidhi",
+  "الطُّهُورُ شَطْرُ الْإِيمَانِ|Cleanliness and purity are half of faith.|Muslim",
+  "إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا|The best among you are those who have the best manners.|Bukhari",
+  "مَنْ لَا يَرْحَمُ لَا يُرْحَمُ|He who does not show mercy will not be shown mercy.|Bukhari",
+  "فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ|Whoever believes in Allah should speak good or remain silent.|Bukhari",
+  "إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ|The strong person is the one who controls himself when angry.|Bukhari",
+  "الدُّعَاءُ هُوَ الْعِبَادَةُ|Supplication (Dua) is the essence of worship.|Abu Dawud",
+  "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ|Whoever fasts Ramadan with faith, his past sins are forgiven.|Bukhari",
+  "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ|None of you truly believes until he loves for his brother what he loves for himself.|Bukhari",
+  "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ|A good, kind word is a form of charity.|Bukhari",
+  "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ|Whoever treads a path seeking knowledge, Allah makes easy for him a path to Paradise.|Muslim",
+  "يَسِّرُوا وَلَا تُعَسِّرُوا وَبَشِّرُوا وَلَا تُنَفِّرُوا|Make things easy and do not make them difficult; give glad tidings.|Bukhari",
+  "الدِّينُ النَّصِيحَةُ|Religion is sincerity and good advice.|Muslim",
+  "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ|Fear Allah wherever you may be, and follow a bad deed with a good one.|Tirmidhi",
+  "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ|Part of the perfection of Islam is leaving what does not concern him.|Tirmidhi",
+  "لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا|Do not belittle any good deed, even meeting your brother with a cheerful face.|Muslim",
+  "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ|The best of people are those who are most beneficial to others.|Tabarani",
+  "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ|A true Muslim is one from whose tongue and hand other Muslims are safe.|Bukhari",
+  "مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ|Whoever recites one letter from the Book of Allah receives ten rewards.|Tirmidhi",
+  "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ|The most beloved deeds to Allah are those done consistently, even if small.|Bukhari",
+  "الْغِنَى غِنَى النَّفْسِ|True richness is the richness and contentment of the soul.|Bukhari",
+  "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ|The pleasure of the Lord lies in the pleasure of the parents.|Tirmidhi",
+  "كُلُّ مَعْرُوفٍ صَدَقَةٌ|Every act of goodness is charity.|Bukhari",
+  "لَا تَغْضَبْ وَلَكَ الْجَنَّةُ|Do not get angry, and Paradise will be yours.|Tabarani",
+  "الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ|A believer is the mirror of his fellow believer.|Abu Dawud",
+  "مَنْ كَظَمَ غَيْظًا دَعَاهُ اللَّهُ عَلَى رُءُوسِ الْخَلَائِقِ|Whoever suppresses anger when able to act, Allah will honor him on Judgment Day.|Abu Dawud",
+  "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ|Seeking knowledge is an obligation upon every Muslim.|Ibn Majah",
+  "مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا|Whoever sends blessings upon me once, Allah sends blessings upon him tenfold.|Muslim"
+].join('~').split('~');
+
+for(var j=0;j<hadithRaw.length;j++){
+  var parts=hadithRaw.at(j).split('|');
+  var c=document.createElement('div'); c.className='h-card';
+  var a=document.createElement('div'); a.className='h-ar'; a.innerText=parts.at(0);
+  var tr=document.createElement('div'); tr.className='h-tr'; tr.innerText=(j+1)+'. "'+parts.at(1)+'"';
+  var rf=document.createElement('small'); rf.style.cssText='color:#0F5C4C;font-weight:700'; rf.innerText='— '+parts.at(2);
+  c.append(a,tr,rf); hbox.appendChild(c);
+}
+
+var tc=0;
+function inc(){tc++;document.getElementById('tv').innerText=tc;}
+function rst(){tc=0;document.getElementById('tv').innerText=0;}
+function calcZ(){var v=Number(document.getElementById('zamt').value||0);document.getElementById('zres').innerText='Wajib Zakat: ₹ '+(v*0.025).toFixed(2);}
+</script>
+</body>
+</html>
