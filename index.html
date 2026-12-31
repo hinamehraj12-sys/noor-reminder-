@@ -2,18 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noor - Islamic App</title>
+<title>Noor - Islamic Companion</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#0B1914;--card:#132A22;--gold:#D4AF37;--gold-l:#F3E5AB;--txt:#F8FAFC;--muted:#94A3B8;--bdr:rgba(212,175,55,0.25)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
 body{background:var(--bg);color:var(--txt);max-width:480px;margin:0 auto;padding-bottom:80px;min-height:100vh;border-x:1px solid var(--bdr)}
-.ar{font-family:'Amiri',serif;direction:rtl;line-height:1.9;font-size:22px;text-align:right;color:#fff;margin:8px 0}
+.ar{font-family:'Amiri',serif;direction:rtl;line-height:2;font-size:23px;text-align:right;color:#fff;margin:8px 0}
+
+/* Welcome Screen */
+#welcome{position:fixed;inset:0;max-width:480px;margin:0 auto;background:radial-gradient(circle at top,#163A2E,#0B1914);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.enter-btn{margin-top:25px;background:linear-gradient(135deg,#D4AF37,#AA821E);color:#0B1914;border:none;padding:14px 36px;border-radius:30px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(212,175,55,0.3)}
+
 header{background:linear-gradient(135deg,#0F2920,#163A2E);padding:18px;border-bottom:1px solid var(--bdr);border-radius:0 0 20px 20px;position:sticky;top:0;z-index:10}
 .h-top{display:flex;justify-content:space-between;align-items:center}
 .badge{background:rgba(212,175,55,0.15);color:var(--gold-l);padding:4px 10px;border-radius:15px;font-size:12px;border:1px solid var(--bdr)}
 .tab{display:none;padding:16px}.tab.active{display:block}
-.hero{background:linear-gradient(135deg,#163A2E,#0E241D);border:1px solid var(--gold);border-radius:18px;padding:18px;text-align:center;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#163A2E,#0E241D);border:1px solid var(--gold);border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;align-items:center}
 .row.active-p{border-color:var(--gold);background:#1A382E}
@@ -24,26 +29,41 @@ header{background:linear-gradient(135deg,#0F2920,#163A2E);padding:18px;border-bo
 .s-btn.active{background:var(--gold);color:#0B1914}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .n-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:10px;text-align:center}
-nav{position:fixed;bottom:0;width:100%;max-width:480px;background:#0F241D;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:10px 0}
+nav{position:fixed;bottom:0;width:100%;max-width:480px;background:#0F241D;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:10px 0;z-index:50}
 nav button{background:none;border:none;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button.active{color:var(--gold)}
 </style>
 </head>
 <body>
 
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+  <div class="ar" style="text-align:center;font-size:32px;color:var(--gold)">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
+  <h1 style="color:var(--gold);margin-top:10px;font-size:28px">Noor ☪</h1>
+  <p style="color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5">Your daily companion for Srinagar Namaz timings, Sahih Hadith, Azkar & Asma-ul-Husna.</p>
+  <button class="enter-btn" onclick="document.getElementById('welcome').style.display='none'">Enter App →</button>
+</div>
+
 <header>
   <div class="h-top"><h2 style="color:var(--gold)">Noor ☪</h2><span class="badge">📍 Srinagar, J&K</span></div>
   <div id="hijri" style="font-size:12px;color:var(--muted);margin-top:5px">Loading Hijri date...</div>
 </header>
 
-<!-- 1. NAMAZ TAB -->
+<!-- 1. NAMAZ & DAILY REMINDER TAB -->
 <div id="t-namaz" class="tab active">
   <div class="hero">
     <div style="font-size:12px;color:var(--gold-l)">UPCOMING PRAYER</div>
     <div id="next-p" style="font-size:26px;font-weight:700;margin:4px 0">--</div>
     <div id="timer" style="font-size:20px;font-weight:700;color:var(--gold)">--:--:--</div>
   </div>
-  <div class="card row" style="margin-bottom:16px">
+
+  <!-- Daily Reminder Box -->
+  <div class="card" style="border-left:4px solid var(--gold)">
+    <span class="badge" style="margin-bottom:6px;display:inline-block">✨ Daily Reminder</span>
+    <p id="daily-rem" style="font-size:13px;line-height:1.5;color:#E2E8F0"></p>
+  </div>
+
+  <div class="card row" style="margin-bottom:14px">
     <div><span style="font-size:11px;color:var(--muted)">Sehri Ends</span><br><strong id="sehri" style="color:var(--gold-l)">--:--</strong></div>
     <div style="text-align:right"><span style="font-size:11px;color:var(--muted)">Iftar Time</span><br><strong id="iftar" style="color:var(--gold-l)">--:--</strong></div>
   </div>
@@ -91,15 +111,27 @@ const $=id=>document.getElementById(id);
 function openTab(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));$(id).classList.add('active');b.classList.add('active')}
 function subTab(s,b){$('s-names').style.display=s==='names'?'grid':'none';$('s-habits').style.display=s==='habits'?'block':'none';document.querySelectorAll('.s-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
 
-// 1. SRINAGAR TIMINGS (Aladhan API)
+// Daily Reminder
+const reminders=[
+  "“Indeed, with hardship comes ease.” (Quran 94:6) — Trust Allah’s timing.",
+  "“So remember Me; I will remember you.” (Quran 2:152)",
+  "“Allah does not burden a soul beyond that it can bear.” (Quran 2:286)",
+  "A small consistent deed is more beloved to Allah than a large irregular one."
+];
+$('daily-rem').innerText=reminders[new Date().getDate()%reminders.length];
+
+// 1. SRINAGAR LIVE TIMINGS (Fixed Full URL)
 let pTimes={};
 const f12=t=>{let[h,m]=t.split(':');h=+h;return`${h%12||12}:${m} ${h>=12?'PM':'AM'}`};
-fetch('https://aladhan.com').then(r=>r.json()).then(d=>{
+
+fetch('https://aladhan.com')
+.then(r=>r.json()).then(d=>{
   const t=d.data.timings,h=d.data.date.hijri;
   $('hijri').innerText=`${h.day} ${h.month.en} ${h.year} AH • ${d.data.date.readable}`;
   pTimes={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
   $('sehri').innerText=f12(t.Fajr);$('iftar').innerText=f12(t.Maghrib);
   $('p-list').innerHTML=Object.entries(pTimes).map(([k,v])=>`<div class="card row" id="r-${k}"><b>${k}</b><b style="color:var(--gold-l)">${f12(v)}</b></div>`).join('');
+  
   setInterval(()=>{
     const now=new Date(),ps=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let np=null,nt=null;
     for(let p of ps){let[hr,mn]=pTimes[p].split(':'),dt=new Date();dt.setHours(+hr,+mn,0,0);if(dt>now){np=p;nt=dt;break}}
@@ -108,7 +140,7 @@ fetch('https://aladhan.com').then(r=>r.json()).then(d=>{
     $('next-p').innerText=np;let df=nt-now;
     $('timer').innerText=`-${String(Math.floor(df/36e5)).padStart(2,'0')}:${String(Math.floor(df/6e4%60)).padStart(2,'0')}:${String(Math.floor(df/1e3%60)).padStart(2,'0')}`;
   },1000);
-}).catch(()=>$('p-list').innerHTML='<div class="card">Check internet for live timings.</div>');
+}).catch(()=>$('p-list').innerHTML='<div class="card">Unable to load timings. Please refresh.</div>');
 
 // 2. 20 HADITH
 const hadiths=[
@@ -118,18 +150,3 @@ const hadiths=[
 ["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],
 ["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","A good word is charity.","Bukhari 2989"],
 ["تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","Smiling in the face of your brother is charity.","Tirmidhi 1956"],
-["مَنْ صَمَتَ نَجَا","Whoever remains silent is saved.","Tirmidhi 2501"],
-["الطُّهُورُ شَطْرُ الإِيمَانِ","Cleanliness is half of faith.","Muslim 223"],
-["لَا تَغْضَبْ","Do not become angry.","Bukhari 6116"],
-["مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ","Whoever does not show mercy will not be shown mercy.","Bukhari 6013"],
-["الدُّعَاءُ هُوَ الْعِبَادَةُ","Supplication (Dua) is the essence of worship.","Tirmidhi 3372"],
-["يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا","Make things easy and do not make them difficult.","Bukhari 69"],
-["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","Whoever treads a path seeking knowledge, Allah makes easy for him the path to Paradise.","Muslim 2699"],
-["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],
-["اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ","Fear Allah wherever you may be.","Tirmidhi 1987"],
-["إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ","Indeed, Allah is Beautiful and loves beauty.","Muslim 91"],
-["مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ","Charity does not decrease wealth.","Muslim 2588"],
-["أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","The most beloved deeds to Allah are those done consistently, even if small.","Bukhari 6464"],
-["الْغِنَى غِنَى النَّفْسِ","True richness is the richness of the soul.","Bukhari 6446"],
-["الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ","The world is a prison for the believer and a paradise for the disbeliever.","Muslim 2956"]
-];
