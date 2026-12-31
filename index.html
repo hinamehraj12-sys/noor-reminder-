@@ -6,7 +6,7 @@
 <title>Noor - Islamic Companion</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#F4F9F6;--card:#FFFFFF;--green:#0D5C3E;--green-l:#E6F4EE;--accent:#158058;--txt:#1E293B;--muted:#64748B;--bdr:#D1E5DC}
+:root{--bg:#F4F9F6;--card:#FFFFFF;--green:#0D5C3E;--green-l:#E6F4EE;--txt:#1E293B;--muted:#64748B;--bdr:#D1E5DC}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
 body{background:var(--bg);color:var(--txt);max-width:480px;margin:0 auto;padding-bottom:85px;min-height:100vh;border-x:1px solid var(--bdr)}
 .ar{font-family:'Amiri',serif;direction:rtl;line-height:2;font-size:23px;text-align:right;color:var(--green);margin:8px 0}
@@ -38,7 +38,6 @@ nav button.active{color:var(--green)}
 </head>
 <body>
 
-<!-- WELCOME SCREEN -->
 <div id="welcome">
   <div class="ar" style="text-align:center;font-size:32px">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
   <h1 style="color:var(--green);margin-top:8px;font-size:30px">Noor ☪</h1>
@@ -51,7 +50,6 @@ nav button.active{color:var(--green)}
   <div id="hijri" style="font-size:12px;opacity:0.9;margin-top:5px">11 Rajab 1448 AH • Srinagar</div>
 </header>
 
-<!-- 1. NAMAZ TAB -->
 <div id="t-namaz" class="tab active">
   <div class="hero">
     <div style="font-size:12px;opacity:0.9;letter-spacing:1px">UPCOMING PRAYER</div>
@@ -73,13 +71,11 @@ nav button.active{color:var(--green)}
   <div id="p-list"></div>
 </div>
 
-<!-- 2. 20 HADITH TAB -->
 <div id="t-hadith" class="tab">
   <h4 style="color:var(--green);margin-bottom:12px">20 Selected Sahih Hadith</h4>
   <div id="h-list"></div>
 </div>
 
-<!-- 3. AZKAR & TASBEEH TAB -->
 <div id="t-azkar" class="tab">
   <div class="card" style="text-align:center">
     <div style="color:var(--green);font-weight:700">Digital Tasbeeh</div>
@@ -91,7 +87,6 @@ nav button.active{color:var(--green)}
   <div id="a-list"></div>
 </div>
 
-<!-- 4. MORE TAB -->
 <div id="t-more" class="tab">
   <div class="sub-btns">
     <button class="s-btn active" onclick="subTab('names',this)">99 Names of Allah</button>
@@ -109,52 +104,81 @@ nav button.active{color:var(--green)}
 </nav>
 
 <script>
-const $=id=>document.getElementById(id);
-function openTab(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));$(id).classList.add('active');b.classList.add('active')}
-function subTab(s,b){$('s-names').style.display=s==='names'?'grid':'none';$('s-habits').style.display=s==='habits'?'block':'none';document.querySelectorAll('.s-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function openTab(id, b) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  b.classList.add('active');
+}
+
+function subTab(s, b) {
+  document.getElementById('s-names').style.display = s === 'names' ? 'grid' : 'none';
+  document.getElementById('s-habits').style.display = s === 'habits' ? 'block' : 'none';
+  document.querySelectorAll('.s-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+}
 
 // Daily Reminder
-const reminders=[
+const reminders = [
   "“Indeed, with hardship comes ease.” (Quran 94:6) — Trust Allah’s timing.",
   "“So remember Me; I will remember you.” (Quran 2:152)",
   "“Allah does not burden a soul beyond that it can bear.” (Quran 2:286)",
   "A small consistent deed is more beloved to Allah than a large irregular one."
 ];
-$('daily-rem').innerText=reminders[new Date().getDate()%reminders.length];
+document.getElementById('daily-rem').innerText = reminders[new Date().getDate() % reminders.length];
 
-// Instant Srinagar Default Timings + Live API Sync
-let pTimes={Fajr:"06:04",Sunrise:"07:34",Dhuhr:"12:33",Asr:"15:14",Maghrib:"17:31",Isha:"19:01"};
-const f12=t=>{let[h,m]=t.split(':');h=+h;return`${h%12||12}:${m} ${h>=12?'PM':'AM'}`};
+// Srinagar Timings + Live Countdown
+let pTimes = {Fajr:"06:04", Sunrise:"07:34", Dhuhr:"12:33", Asr:"15:14", Maghrib:"17:31", Isha:"19:01"};
+function f12(t) {
+  let parts = t.split(':');
+  let h = parseInt(parts[0], 10);
+  let m = parts[1];
+  return (h % 12 || 12) + ':' + m + ' ' + (h >= 12 ? 'PM' : 'AM');
+}
 
-function renderPrayers(){
-  $('sehri').innerText=f12(pTimes.Fajr);
-  $('iftar').innerText=f12(pTimes.Maghrib);
-  $('p-list').innerHTML=Object.entries(pTimes).map(([k,v])=>`<div class="card row" id="r-${k}"><b>${k}</b><b style="color:var(--green)">${f12(v)}</b></div>`).join('');
+function renderPrayers() {
+  document.getElementById('sehri').innerText = f12(pTimes.Fajr);
+  document.getElementById('iftar').innerText = f12(pTimes.Maghrib);
+  let html = '';
+  for (let k in pTimes) {
+    html += '<div class="card row" id="r-' + k + '"><b>' + k + '</b><b style="color:var(--green)">' + f12(pTimes[k]) + '</b></div>';
+  }
+  document.getElementById('p-list').innerHTML = html;
 }
 renderPrayers();
 
-setInterval(()=>{
-  const now=new Date(),ps=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let np=null,nt=null;
-  for(let p of ps){let[hr,mn]=pTimes[p].split(':'),dt=new Date();dt.setHours(+hr,+mn,0,0);if(dt>now){np=p;nt=dt;break}}
-  if(!np){np='Fajr';let[hr,mn]=pTimes.Fajr.split(':');nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(+hr,+mn,0,0)}
-  document.querySelectorAll('.row').forEach(r=>r.classList.remove('active-p'));
-  if($('r-'+np))$('r-'+np).classList.add('active-p');
-  $('next-p').innerText=np;let df=nt-now;
-  $('timer').innerText=`-${String(Math.floor(df/36e5)).padStart(2,'0')}:${String(Math.floor(df/6e4%60)).padStart(2,'0')}:${String(Math.floor(df/1e3%60)).padStart(2,'0')}`;
-},1000);
+function updateClock() {
+  const now = new Date();
+  const ps = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  let np = null, nt = null;
+  for (let i = 0; i < ps.length; i++) {
+    let p = ps[i];
+    let parts = pTimes[p].split(':');
+    let dt = new Date();
+    dt.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+    if (dt > now) { np = p; nt = dt; break; }
+  }
+  if (!np) {
+    np = 'Fajr';
+    let parts = pTimes.Fajr.split(':');
+    nt = new Date();
+    nt.setDate(nt.getDate() + 1);
+    nt.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+  }
+  document.querySelectorAll('.row').forEach(r => r.classList.remove('active-p'));
+  let activeRow = document.getElementById('r-' + np);
+  if (activeRow) activeRow.classList.add('active-p');
+  document.getElementById('next-p').innerText = np;
+  let df = nt - now;
+  let hh = String(Math.floor(df / 3600000)).padStart(2, '0');
+  let mm = String(Math.floor((df / 60000) % 60)).padStart(2, '0');
+  let ss = String(Math.floor((df / 1000) % 60)).padStart(2, '0');
+  document.getElementById('timer').innerText = '-' + hh + ':' + mm + ':' + ss;
+}
+updateClock();
+setInterval(updateClock, 1000);
 
 fetch('https://aladhan.com')
-.then(r=>r.json()).then(d=>{
-  const t=d.data.timings,h=d.data.date.hijri;
-  $('hijri').innerText=`${h.day} ${h.month.en} ${h.year} AH • ${d.data.date.readable}`;
-  pTimes={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
-  renderPrayers();
-}).catch(()=>{});
-
-// 20 Hadith
-const hadiths=[
-["إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ","Actions are judged by intentions.","Bukhari 1"],
-["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","The best among you are those who learn the Quran and teach it.","Bukhari 5027"],
-["الدِّينُ النَّصِيحَةُ","Religion is sincerity and good counsel.","Muslim 55"],
-["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],
-["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","A good word is charity.","Bukhari 2989"],
+.then(r => r.json()).then(d => {
+  const t = d.data.timings, h = d.data.date.hijri;
+  document.getElementById('hijri').innerText = h.day + ' ' + h.month.en + ' ' + h.year + ' AH • ' + d.data.date.readable;
