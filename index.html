@@ -47,3 +47,4 @@ document.getElementById('cd').innerText=[Math.floor(d/36e5),Math.floor(d%36e5/6e
 document.getElementById('pl').innerHTML=[['Fajr',pt.fajr],['Dhuhr',pt.dhuhr],['Asr',pt.asr],['Maghrib',pt.maghrib],['Isha',pt.isha]].map(([n,tm])=>`<div class="card ${n.toLowerCase()===nx?'nx':''}"><b>${n}</b><div><b>${tm.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</b> <button onclick="az()" style="border:none;background:none;font-size:18px">🔊</button></div></div>`).join('')}
 up();setInterval(up,1000);
 </script></body></html>
+
