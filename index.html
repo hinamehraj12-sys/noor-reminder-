@@ -126,5 +126,6 @@ function rstT(){c=0;$('cnt').textContent=0;localStorage.setItem('tc',0)}
 
 ["5 Fard Namaz","Morning & Evening Azkar","Read Quran","100x Durood","Sadaqah Today","Surah Mulk"].forEach((h,i)=>{let l=mk('label','card');l.style.cssText='display:flex;gap:10px;align-items:center';let cb=document.createElement('input');cb.type='checkbox';cb.checked=localStorage.getItem('h'+i)==='1';cb.onchange=()=>localStorage.setItem('h'+i,cb.checked?'1':'0');l.appendChild(cb);l.appendChild(mk('span','',h));$('hbl').appendChild(l)});
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
