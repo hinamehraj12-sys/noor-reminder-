@@ -71,11 +71,12 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
   </div>
   <button type="button" class="bg" onclick="document.getElementById('w').style.display='none'">Enter App</button>
 </div>
+
 <div class="c">
   <div class="hdr">
     <div class="hdr-title">🌙 Noor Reminder</div>
     <div style="display:flex;align-items:center;gap:6px">
-      <div class="hijri-badge" id="hijri-date">Loading...</div>
+      <div class="hijri-badge" id="hijri-date">Hijri Date</div>
       <button type="button" class="dm-btn" onclick="toggleDark()">🌓</button>
     </div>
   </div>
@@ -94,9 +95,9 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
     <div class="card-col" style="margin-top:14px">
       <div class="sec-title"><span>🔊 Azaan Sound & Alert</span></div>
       <select id="az-sel" onchange="setAzaan()">
-        <option value="https://islamcan.com">Makkah Azaan (Masjid Al-Haram)</option>
-        <option value="https://islamcan.com">Madinah Azaan (Masjid An-Nabawi)</option>
-        <option value="https://islamcan.com">Mishary Rashid Alafasy</option>
+        <option value="azan1.mp3">Makkah Azaan (Masjid Al-Haram)</option>
+        <option value="azan2.mp3">Madinah Azaan (Masjid An-Nabawi)</option>
+        <option value="azan15.mp3">Mishary Rashid Alafasy</option>
       </select>
       <div class="btn-row">
         <button type="button" class="btn btn-p" onclick="playAz()">▶ Play Azaan</button>
@@ -157,7 +158,7 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
     </div>
     <div class="card-col">
       <div class="sec-title"><span>🧭 Qibla Direction Finder</span></div>
-      <a href="https://withgoogle.com" target="_blank" class="btn btn-p" style="width:100%">Open Qibla Compass 🧭</a>
+      <button type="button" class="btn btn-p" style="width:100%" onclick="openQibla()">Open Qibla Compass 🧭</button>
     </div>
     <div class="pills">
       <button type="button" class="pill on" onclick="showTool('kalima',this)">6 Kalimas</button>
@@ -180,12 +181,12 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
 
 <div class="nav">
   <button type="button" class="on" onclick="g(1,this)"><span>🕌</span>Namaz</button>
-  <button type="button" onclick="g(2,this)"><span>📖</span>Quran</button>
-  <button type="button" onclick="g(3,this)"><span>📿</span>Azkar</button>
-  <button type="button" onclick="g(4,this)"><span>🧭</span>More</button>
+  <button type="button" class="on" onclick="g(2,this)"><span>📖</span>Quran</button>
+  <button type="button" class="on" onclick="g(3,this)"><span>📿</span>Azkar</button>
+  <button type="button" class="on" onclick="g(4,this)"><span>🧭</span>More</button>
 </div>
-
 <script>
+const H = 'https://';
 if(localStorage.getItem('noor_dark')==='1') document.body.classList.add('dark');
 function toggleDark(){ document.body.classList.toggle('dark'); localStorage.setItem('noor_dark', document.body.classList.contains('dark')?'1':'0'); }
 function g(n,b){ document.querySelectorAll('.t').forEach(x=>x.classList.remove('on')); document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on')); document.getElementById('t'+n).classList.add('on'); b.classList.add('on'); if(n===2&&!document.getElementById('q-box').innerHTML) loadPara(); }
@@ -199,7 +200,7 @@ function initPrayers(){
   if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>fetchPrayerAPI(p.coords.latitude,p.coords.longitude,"Live Location"),()=>{});
 }
 function fetchPrayerAPI(lat,lon,label){
-  fetch('https://aladhan.com').then(r=>r.json()).then(d=>{
+  fetch(H+'https://aladhan.com').then(r=>r.json()).then(d=>{
     const t=d.data.timings, h=d.data.date.hijri;
     document.getElementById('hijri-date').innerText=h.day+' '+h.month.en+' '+h.year+' AH';
     document.getElementById('loc-txt').innerText='📍 '+label;
@@ -221,7 +222,47 @@ function updateCountdown(){
   let diff=Math.max(0,Math.floor((nextTime-now)/1000));
   document.getElementById('cd').innerText=String(Math.floor(diff/3600)).padStart(2,'0')+':'+String(Math.floor((diff%3600)/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');
 }
-setInterval(updateCountdown,1000); initPrayers();
+updateCountdown(); setInterval(updateCountdown,1000); initPrayers();
 
 const azAudio=document.getElementById('az-audio');
-function setAzaan(){ azAudio.src=document.getElementById('az-sel').value; }
+function setAzaan(){ azAudio.src=H+'https://islamcan.com; }
+function playAz(){ if(!azAudio.src) setAzaan(); azAudio.play().catch(()=>alert("Tap screen once to allow audio.")); }
+function stopAz(){ azAudio.pause(); azAudio.currentTime=0; }
+
+const paraSel=document.getElementById('para-sel');
+for(let i=1;i<=30;i++){ let o=document.createElement('option'); o.value=i; o.text='Para (Juz) '+i; paraSel.appendChild(o); }
+const savedPara=localStorage.getItem('noor_last_para')||'1'; paraSel.value=savedPara; document.getElementById('bm-badge').innerText='Saved: Para '+savedPara;
+function loadPara(){
+  const p=paraSel.value; localStorage.setItem('noor_last_para',p); document.getElementById('bm-badge').innerText='Saved: Para '+p;
+  document.getElementById('q-audio').src=H+'cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+p+'.mp3';
+  const box=document.getElementById('q-box'), st=document.getElementById('q-status'); box.innerHTML=''; st.style.display='block';
+  fetch(H+'api.alquran.cloud/v1/juz/'+p+'/quran-uthmani').then(r=>r.json()).then(d=>{ st.style.display='none'; box.innerHTML=d.data.ayahs.map(a=>a.text+' <span class="ayah-num">'+a.numberInSurah+'</span>').join(' '); }).catch(()=>{ st.style.display='none'; box.innerHTML='Check internet connection.'; });
+}
+
+let tCount=Number(localStorage.getItem('noor_tasbeeh')||0); document.getElementById('t-val').innerText=tCount;
+function countT(){ tCount++; document.getElementById('t-val').innerText=tCount; localStorage.setItem('noor_tasbeeh',tCount); if(navigator.vibrate) navigator.vibrate(35); }
+function resetT(){ tCount=0; document.getElementById('t-val').innerText=0; localStorage.setItem('noor_tasbeeh',0); }
+
+const azkarDB={
+  morning:[{ar:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',tr:'Humne subah ki aur Allah ke mulk ne bhi subah ki, aur tamam tareefein Allah ke liye hain.',c:'1 Baar'},{ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',tr:'Allah paak hai aur apni tareef ke saath hai.',c:'100 Baar'}],
+  evening:[{ar:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',tr:'Humne shaam ki aur Allah ke mulk ne bhi shaam ki, aur tamam tareefein Allah ke liye hain.',c:'1 Baar'},{ar:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',tr:'Main Allah ke mukammal kalimaat ki panah mangta hoon har us cheez ke shar se jo Usne paida ki.',c:'3 Baar'}],
+  salah:[{ar:'أَسْتَغْفِرُ اللَّهَ (٣ مرات) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ',tr:'Main Allah se maghfirat mangta hoon (3x). Ae Allah Tu hi salamti dene wala hai aur Tujhi se salamti hai.',c:'Farz Namaz Baad'},{ar:'سُبْحَانَ اللَّهِ (٣٣) ، الْحَمْدُ لِلَّهِ (٣٣) ، اللَّهُ أَكْبَرُ (٣٤)',tr:'SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34.',c:'Tasbeeh-e-Fatima'}],
+  sleep:[{ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',tr:'Ae Allah! Tere hi naam ke saath main sota hoon aur jaagta hoon.',c:'1 Baar'}]
+};
+function showAzkar(cat,btn){
+  if(btn){ btn.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('on')); btn.classList.add('on'); }
+  document.getElementById('azkar-box').innerHTML=(azkarDB[cat]||[]).map(i=>`<div class="zikr-item"><div class="ar" style="text-align:right;direction:rtl;font-size:20px">${i.ar}</div><div style="font-size:12.5px;color:var(--muted);margin:6px 0">${i.tr}</div><span style="font-size:11px;background:var(--soft);color:var(--primary);padding:2px 8px;border-radius:6px;font-weight:600">${i.c}</span></div>`).join('');
+}
+showAzkar('morning');
+
+function showTool(type,btn){
+  if(btn){ btn.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('on')); btn.classList.add('on'); }
+  const box=document.getElementById('tool-box');
+  if(type==='kalima') box.innerHTML='<div class="sec-title"><span>☝️ 6 Kalimas</span></div><div class="zikr-item"><b>1. Tayyibah:</b><div class="ar" style="text-align:right;font-size:19px">لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</div><small style="color:var(--muted)">Allah ke siwa koi mabood nahi, Muhammad ﷺ Allah ke Rasool hain.</small></div><div class="zikr-item"><b>2. Shahadat:</b><div class="ar" style="text-align:right;font-size:19px">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div><small style="color:var(--muted)">Main gawahi deta hoon ki Allah ke siwa koi mabood nahi aur Muhammad ﷺ Uske bande aur Rasool hain.</small></div>';
+  else if(type==='rabbana') box.innerHTML='<div class="sec-title"><span>🤲 Rabbana Duas</span></div><div class="zikr-item"><div class="ar" style="text-align:right;font-size:20px">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><small style="color:var(--muted)">Ae hamare Rabb! Hamein duniya aur aakhirat mein bhalai de aur aag ke azaab se bacha. (2:201)</small></div><div class="zikr-item"><div class="ar" style="text-align:right;font-size:20px">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</div><small style="color:var(--muted)">Ae hamare Rabb! Humse qubool farma, beshak Tu hi sab kuch sunne aur jaanne wala hai. (2:127)</small></div>';
+  else if(type==='names'){
+    const names=[['الرَّحْمَنُ','Ar-Rahman','Sabse Meherban'],['الرَّحِيمُ','Ar-Raheem','Nihayat Reham Wala'],['الْمَلِكُ','Al-Malik','Asli Badshah'],['الْقُدُّوسُ','Al-Quddus','Har Aib Se Paak'],['السَّلَامُ','As-Salam','Salamti Dene Wala'],['الْغَفَّارُ','Al-Ghaffar','Bakhshne Wala']];
+    box.innerHTML='<div class="sec-title"><span>✨ Asma-ul-Husna</span></div><div class="grid-99">'+names.map(n=>`<div class="box-99"><div class="ar" style="font-size:21px;color:var(--primary)">${n[0]}</div><b style="font-size:12.5px">${n[1]}</b><div style="font-size:11px;color:var(--muted)">${n[2]}</div></div>`).join('')+'</div>';
+  } else if(type==='zakat') box.innerHTML='<div class="sec-title"><span>💰 Zakat Calculator (2.5%)</span></div><input type="number" id="z-amt" placeholder="Total savings (e.g. 100000)"><button type="button" class="btn btn-p" style="width:100%" onclick="calcZ()">Calculate</button><div id="z-res" style="margin-top:10px;font-weight:700;text-align:center;color:var(--primary)"></div>';
+}
+showTool('kalima');
