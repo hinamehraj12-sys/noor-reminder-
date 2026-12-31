@@ -8,8 +8,8 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--t);max-width:480px;margin:0 auto;padding-bottom:75px;border-x:1px solid var(--b)}
 .ar{font-family:serif;direction:rtl;font-size:21px;text-align:right;color:var(--g);margin:5px 0;line-height:1.7}
-#w{position:fixed;inset:0;max-width:480px;margin:0 auto;background:linear-gradient(#FFF,#E6F4EE);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
-.btn{margin-top:16px;background:var(--g);color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer}
+#w{position:fixed;top:0;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:linear-gradient(160deg,#FFFFFF 0%,#E6F4EE 100%);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
+.btn{margin-top:18px;background:var(--g);color:#fff;border:none;padding:13px 32px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px rgba(13,92,62,0.25)}
 header{background:var(--g);color:#fff;padding:15px;border-radius:0 0 18px 18px;display:flex;justify-content:space-between;align-items:center}
 .tab{display:none;padding:14px}.tab.act{display:block}
 .hero{background:var(--g);color:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:10px}
@@ -27,8 +27,14 @@ nav button.act{color:var(--g)}
 
 <div id="w">
   <div class="ar" style="text-align:center;font-size:28px">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
-  <h1 style="color:var(--g);margin-top:8px">Noor ☪</h1>
-  <p style="color:var(--m);font-size:13px;margin-top:6px">Srinagar Namaz, Ramadan, Azkar & Daily Habits</p>
+  <h1 style="color:var(--g);margin-top:8px;font-size:28px">Noor ☪</h1>
+  <p style="color:var(--m);font-size:13px;margin-top:4px">Srinagar Islamic Companion</p>
+  
+  <div class="card" style="margin-top:20px;text-align:left;border-left:4px solid var(--g);width:100%;box-shadow:0 4px 12px rgba(0,0,0,0.05)">
+    <span class="tag">✨ Daily Reminder</span>
+    <p id="w-rem" style="font-size:13px;line-height:1.5;color:var(--t);margin-top:4px"></p>
+  </div>
+
   <button class="btn" onclick="document.getElementById('w').style.display='none'">Enter App →</button>
 </div>
 
@@ -40,7 +46,6 @@ nav button.act{color:var(--g)}
     <div id="np" style="font-size:26px;font-weight:700;margin:2px 0">Maghrib</div>
     <div id="tm" style="font-size:20px;font-weight:700;color:#A7F3D0">00:00:00</div>
   </div>
-  <div class="card" style="border-left:4px solid var(--g)"><span class="tag">✨ Daily Reminder</span><p style="font-size:13px">“Indeed, with hardship comes ease.” (Quran 94:6)</p></div>
   <div class="card row">
     <div><small style="color:var(--m)">🌙 Ramadan Sehri</small><br><b style="color:var(--g)">6:04 AM</b></div>
     <div style="text-align:right"><small style="color:var(--m)">🌇 Ramadan Iftar</small><br><b style="color:var(--g)">5:31 PM</b></div>
@@ -80,6 +85,14 @@ nav button.act{color:var(--g)}
 <script>
 const $=id=>document.getElementById(id),mk=(t,c,x)=>{let e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function go(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));$(id).classList.add('act');b.classList.add('act')}
+
+const rems=[
+  "“Indeed, with hardship comes ease.” (Quran 94:6) — Trust Allah’s plan.",
+  "“So remember Me; I will remember you.” (Quran 2:152)",
+  "“Allah does not burden a soul beyond that it can bear.” (Quran 2:286)",
+  "The most beloved deeds to Allah are those done consistently, even if small."
+];
+$('w-rem').textContent=rems[new Date().getDate()%rems.length];
 
 let azOn=localStorage.getItem('az')==='1';
 function upAz(){$('azb').textContent=azOn?'ON 🔔':'OFF';$('azb').style.background=azOn?'var(--g)':'#94A3B8'}
