@@ -1,377 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noor - Islamic Companion</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #0B1914;
-            --bg-card: #132A22;
-            --bg-card-light: #1A382E;
-            --gold: #D4AF37;
-            --gold-light: #F3E5AB;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --accent-emerald: #10B981;
-            --border-color: rgba(212, 175, 55, 0.2);
-        }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor - Islamic App</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#0B1914;--card:#132A22;--gold:#D4AF37;--gold-l:#F3E5AB;--txt:#F8FAFC;--muted:#94A3B8;--bdr:rgba(212,175,55,0.25)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:var(--bg);color:var(--txt);max-width:480px;margin:0 auto;padding-bottom:80px;min-height:100vh;border-x:1px solid var(--bdr)}
+.ar{font-family:'Amiri',serif;direction:rtl;line-height:1.9;font-size:22px;text-align:right;color:#fff;margin:8px 0}
+header{background:linear-gradient(135deg,#0F2920,#163A2E);padding:18px;border-bottom:1px solid var(--bdr);border-radius:0 0 20px 20px;position:sticky;top:0;z-index:10}
+.h-top{display:flex;justify-content:space-between;align-items:center}
+.badge{background:rgba(212,175,55,0.15);color:var(--gold-l);padding:4px 10px;border-radius:15px;font-size:12px;border:1px solid var(--bdr)}
+.tab{display:none;padding:16px}.tab.active{display:block}
+.hero{background:linear-gradient(135deg,#163A2E,#0E241D);border:1px solid var(--gold);border-radius:18px;padding:18px;text-align:center;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row.active-p{border-color:var(--gold);background:#1A382E}
+.tap-btn{width:120px;height:120px;border-radius:50%;background:linear-gradient(145deg,#D4AF37,#AA821E);border:3px solid var(--gold-l);color:#0B1914;font-size:18px;font-weight:700;cursor:pointer;margin:12px 0}
+.tap-btn:active{transform:scale(0.95)}
+.sub-btns{display:flex;gap:8px;margin-bottom:14px}
+.s-btn{flex:1;background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:8px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer}
+.s-btn.active{background:var(--gold);color:#0B1914}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.n-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:10px;text-align:center}
+nav{position:fixed;bottom:0;width:100%;max-width:480px;background:#0F241D;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:10px 0}
+nav button{background:none;border:none;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.active{color:var(--gold)}
+</style>
+</head>
+<body>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+<header>
+  <div class="h-top"><h2 style="color:var(--gold)">Noor ☪</h2><span class="badge">📍 Srinagar, J&K</span></div>
+  <div id="hijri" style="font-size:12px;color:var(--muted);margin-top:5px">Loading Hijri date...</div>
+</header>
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            padding-bottom: 85px;
-            max-width: 480px;
-            margin: 0 auto;
-            min-height: 100vh;
-            border-left: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-        }
+<!-- 1. NAMAZ TAB -->
+<div id="t-namaz" class="tab active">
+  <div class="hero">
+    <div style="font-size:12px;color:var(--gold-l)">UPCOMING PRAYER</div>
+    <div id="next-p" style="font-size:26px;font-weight:700;margin:4px 0">--</div>
+    <div id="timer" style="font-size:20px;font-weight:700;color:var(--gold)">--:--:--</div>
+  </div>
+  <div class="card row" style="margin-bottom:16px">
+    <div><span style="font-size:11px;color:var(--muted)">Sehri Ends</span><br><strong id="sehri" style="color:var(--gold-l)">--:--</strong></div>
+    <div style="text-align:right"><span style="font-size:11px;color:var(--muted)">Iftar Time</span><br><strong id="iftar" style="color:var(--gold-l)">--:--</strong></div>
+  </div>
+  <h4 style="color:var(--gold);margin-bottom:10px">Srinagar Prayer Times (Hanafi)</h4>
+  <div id="p-list">Loading timings...</div>
+</div>
 
-        .arabic {
-            font-family: 'Amiri', serif;
-            direction: rtl;
-            line-height: 2;
-        }
+<!-- 2. 20 HADITH TAB -->
+<div id="t-hadith" class="tab">
+  <h4 style="color:var(--gold);margin-bottom:12px">20 Selected Sahih Hadith</h4>
+  <div id="h-list"></div>
+</div>
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #0F2920 0%, #163A2E 100%);
-            padding: 22px 20px;
-            border-bottom: 1px solid var(--border-color);
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+<!-- 3. AZKAR & TASBEEH TAB -->
+<div id="t-azkar" class="tab">
+  <div class="card" style="text-align:center">
+    <div style="color:var(--gold);font-weight:700">Digital Tasbeeh</div>
+    <div id="t-count" style="font-size:44px;font-weight:700;color:var(--gold)">0</div>
+    <button class="tap-btn" onclick="tap()">TAP</button><br>
+    <button onclick="resetT()" style="background:none;border:1px solid var(--muted);color:var(--muted);padding:4px 12px;border-radius:12px;font-size:11px;cursor:pointer">Reset</button>
+  </div>
+  <h4 style="color:var(--gold);margin:14px 0 10px">Daily Azkar</h4>
+  <div id="a-list"></div>
+</div>
 
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+<!-- 4. MORE TAB (99 NAMES + HABITS) -->
+<div id="t-more" class="tab">
+  <div class="sub-btns">
+    <button class="s-btn active" onclick="subTab('names',this)">99 Names of Allah</button>
+    <button class="s-btn" onclick="subTab('habits',this)">Daily Habits</button>
+  </div>
+  <div id="s-names" class="grid"></div>
+  <div id="s-habits" style="display:none"></div>
+</div>
 
-        .app-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 0.5px;
-        }
+<nav>
+  <button class="active" onclick="openTab('t-namaz',this)"><span style="font-size:18px">🕌</span>Namaz</button>
+  <button onclick="openTab('t-hadith',this)"><span style="font-size:18px">📜</span>20 Hadith</button>
+  <button onclick="openTab('t-azkar',this)"><span style="font-size:18px">📿</span>Azkar</button>
+  <button onclick="openTab('t-more',this)"><span style="font-size:18px">✨</span>More</button>
+</nav>
 
-        .location-badge {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold-light);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            border: 1px solid var(--border-color);
-        }
+<script>
+const $=id=>document.getElementById(id);
+function openTab(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));$(id).classList.add('active');b.classList.add('active')}
+function subTab(s,b){$('s-names').style.display=s==='names'?'grid':'none';$('s-habits').style.display=s==='habits'?'block':'none';document.querySelectorAll('.s-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
 
-        .hijri-date {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
+// 1. SRINAGAR TIMINGS (Aladhan API)
+let pTimes={};
+const f12=t=>{let[h,m]=t.split(':');h=+h;return`${h%12||12}:${m} ${h>=12?'PM':'AM'}`};
+fetch('https://aladhan.com').then(r=>r.json()).then(d=>{
+  const t=d.data.timings,h=d.data.date.hijri;
+  $('hijri').innerText=`${h.day} ${h.month.en} ${h.year} AH • ${d.data.date.readable}`;
+  pTimes={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+  $('sehri').innerText=f12(t.Fajr);$('iftar').innerText=f12(t.Maghrib);
+  $('p-list').innerHTML=Object.entries(pTimes).map(([k,v])=>`<div class="card row" id="r-${k}"><b>${k}</b><b style="color:var(--gold-l)">${f12(v)}</b></div>`).join('');
+  setInterval(()=>{
+    const now=new Date(),ps=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let np=null,nt=null;
+    for(let p of ps){let[hr,mn]=pTimes[p].split(':'),dt=new Date();dt.setHours(+hr,+mn,0,0);if(dt>now){np=p;nt=dt;break}}
+    if(!np){np='Fajr';let[hr,mn]=pTimes.Fajr.split(':');nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(+hr,+mn,0,0)}
+    document.querySelectorAll('.row').forEach(r=>r.classList.remove('active-p'));if($('r-'+np))$('r-'+np).classList.add('active-p');
+    $('next-p').innerText=np;let df=nt-now;
+    $('timer').innerText=`-${String(Math.floor(df/36e5)).padStart(2,'0')}:${String(Math.floor(df/6e4%60)).padStart(2,'0')}:${String(Math.floor(df/1e3%60)).padStart(2,'0')}`;
+  },1000);
+}).catch(()=>$('p-list').innerHTML='<div class="card">Check internet for live timings.</div>');
 
-        /* Sections / Tabs */
-        .tab-content {
-            display: none;
-            padding: 18px;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Countdown Card */
-        .hero-card {
-            background: linear-gradient(135deg, #163A2E 0%, #0E241D 100%);
-            border: 1px solid var(--gold);
-            border-radius: 20px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-
-        .next-prayer-label {
-            font-size: 13px;
-            color: var(--gold-light);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .next-prayer-name {
-            font-size: 28px;
-            font-weight: 700;
-            color: #fff;
-            margin: 4px 0;
-        }
-
-        .countdown-timer {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--gold);
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Ramadan Banner */
-        .ramadan-strip {
-            display: flex;
-            justify-content: space-between;
-            background: var(--bg-card);
-            padding: 14px 18px;
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        .ramadan-box span {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .ramadan-box strong {
-            font-size: 16px;
-            color: var(--gold-light);
-        }
-
-        /* Prayer List */
-        .section-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--gold);
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .prayer-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-card);
-            padding: 15px 18px;
-            border-radius: 14px;
-            margin-bottom: 10px;
-            border: 1px solid transparent;
-            transition: 0.2s;
-        }
-
-        .prayer-row.active-prayer {
-            border-color: var(--gold);
-            background: var(--bg-card-light);
-        }
-
-        .prayer-name {
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .prayer-time {
-            font-weight: 700;
-            color: var(--gold-light);
-            font-size: 16px;
-        }
-
-        /* Cards for Hadith & Azkar */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 14px;
-        }
-
-        .card-badge {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .arabic-text {
-            font-size: 23px;
-            color: #fff;
-            text-align: right;
-            margin-bottom: 12px;
-        }
-
-        .translation-text {
-            font-size: 14px;
-            color: #E2E8F0;
-            line-height: 1.6;
-            margin-bottom: 8px;
-        }
-
-        .reference-text {
-            font-size: 12px;
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        /* Tasbeeh Counter */
-        .tasbeeh-container {
-            text-align: center;
-            padding: 25px 15px;
-            background: var(--bg-card);
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        .tasbeeh-display {
-            font-size: 54px;
-            font-weight: 700;
-            color: var(--gold);
-            margin: 15px 0;
-        }
-
-        .btn-tap {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #D4AF37, #AA821E);
-            border: 4px solid #F3E5AB;
-            color: #0B1914;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-            transition: transform 0.1s;
-        }
-
-        .btn-tap:active {
-            transform: scale(0.95);
-        }
-
-        .btn-reset {
-            margin-top: 15px;
-            background: transparent;
-            border: 1px solid var(--text-muted);
-            color: var(--text-muted);
-            padding: 6px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        /* More Tab Grid & Items */
-        .sub-nav {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            overflow-x: auto;
-        }
-
-        .sub-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .sub-btn.active {
-            background: var(--gold);
-            color: #0B1914;
-        }
-
-        .names-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .name-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px;
-            text-align: center;
-        }
-
-        .name-arabic {
-            font-size: 24px;
-            color: var(--gold);
-        }
-
-        .name-translit {
-            font-weight: 700;
-            font-size: 14px;
-            margin-top: 4px;
-        }
-
-        .name-meaning {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Habits Checklist */
-        .habit-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--bg-card);
-            padding: 14px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            cursor: pointer;
-        }
-
-        .habit-item input {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--gold);
-        }
-
-        /* Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 480px;
-            background: #0F241D;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0 14px;
-            z-index: 200;
-        }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 600;
+// 2. 20 HADITH
+const hadiths=[
+["إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ","Actions are judged by intentions.","Bukhari 1"],
+["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","The best among you are those who learn the Quran and teach it.","Bukhari 5027"],
+["الدِّينُ النَّصِيحَةُ","Religion is sincerity and good counsel.","Muslim 55"],
+["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],
+["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","A good word is charity.","Bukhari 2989"],
+["تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","Smiling in the face of your brother is charity.","Tirmidhi 1956"],
+["مَنْ صَمَتَ نَجَا","Whoever remains silent is saved.","Tirmidhi 2501"],
+["الطُّهُورُ شَطْرُ الإِيمَانِ","Cleanliness is half of faith.","Muslim 223"],
+["لَا تَغْضَبْ","Do not become angry.","Bukhari 6116"],
+["مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ","Whoever does not show mercy will not be shown mercy.","Bukhari 6013"],
+["الدُّعَاءُ هُوَ الْعِبَادَةُ","Supplication (Dua) is the essence of worship.","Tirmidhi 3372"],
+["يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا","Make things easy and do not make them difficult.","Bukhari 69"],
+["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","Whoever treads a path seeking knowledge, Allah makes easy for him the path to Paradise.","Muslim 2699"],
+["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],
+["اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ","Fear Allah wherever you may be.","Tirmidhi 1987"],
+["إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ","Indeed, Allah is Beautiful and loves beauty.","Muslim 91"],
+["مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ","Charity does not decrease wealth.","Muslim 2588"],
+["أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","The most beloved deeds to Allah are those done consistently, even if small.","Bukhari 6464"],
+["الْغِنَى غِنَى النَّفْسِ","True richness is the richness of the soul.","Bukhari 6446"],
+["الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ","The world is a prison for the believer and a paradise for the disbeliever.","Muslim 2956"]
+];
