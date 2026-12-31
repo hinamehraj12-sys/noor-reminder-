@@ -36,12 +36,10 @@ body.dark .hijri-badge{color:#F3D98B}
 body.dark .sec-title{color:#F3D98B}
 .t{display:none}.t.on{display:block}
 select,input[type="number"]{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);font-family:'Poppins',sans-serif;font-size:13px;color:var(--text);background:var(--bg);margin-bottom:10px;outline:none}
-.btn-row{display:flex;gap:8px}
 .btn{flex:1;padding:10px;border-radius:10px;border:none;font-weight:600;font-size:12.5px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
-.btn-p{background:#0F5C4C;color:#fff}.btn-s{background:var(--soft);color:var(--primary)}.btn-d{background:#FDECEC;color:#C0392B}.btn-wa{background:#25D366;color:#fff;margin-top:8px;width:100%}
-.q-box{font-family:'Amiri',serif;font-size:23px;line-height:2.4;text-align:right;direction:rtl;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);max-height:52vh;overflow-y:auto}
+.btn-p{background:#0F5C4C;color:#fff}.btn-s{background:var(--soft);color:var(--primary)}.btn-wa{background:#25D366;color:#fff;margin-top:8px;width:100%}
+.q-box{font-family:'Amiri',serif;font-size:23px;line-height:2.4;text-align:right;direction:rtl;background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);max-height:60vh;overflow-y:auto}
 .ayah-num{font-size:12px;background:#D4AF37;color:#072E26;padding:1px 7px;border-radius:50%;margin:0 4px;font-family:'Poppins',sans-serif;font-weight:700}
-audio{width:100%;height:38px;margin-bottom:10px}
 .tasbeeh-wrap{text-align:center;padding:6px 0}
 .t-num{font-size:42px;font-weight:700;color:var(--primary);margin:4px 0 12px}
 body.dark .t-num{color:#F3D98B}
@@ -53,14 +51,13 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
 .zikr-item{border-bottom:1px solid var(--border);padding:12px 0}.zikr-item:last-child{border-bottom:none}
 .chk-list label{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border)}
 .chk-list input,.p-chk{width:17px;height:17px;accent-color:#0F5C4C}
-.grid-99{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.box-99{background:var(--bg);padding:10px;border-radius:10px;text-align:center;border:1px solid var(--border)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 10px;z-index:100}
 .nav button{background:none;border:none;font-weight:600;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1}
 .nav button span{font-size:18px}.nav button.on{color:var(--primary)}body.dark .nav button.on{color:#F3D98B}
 </style>
 </head>
 <body>
+
 <div id="w">
   <img src="Untitled design.png" onerror="this.style.display='none'" style="width:84px;height:84px;border-radius:20px;margin-bottom:10px;object-fit:cover">
   <div class="cal">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</div>
@@ -81,47 +78,31 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
     </div>
   </div>
 
+  <!-- TAB 1: NAMAZ TIMINGS & TRACKER -->
   <div id="t1" class="t on">
     <div class="hero">
       <div style="font-size:13px;opacity:.9">Next Prayer: <b id="nn" style="color:#F3D98B">--</b></div>
       <div class="cd" id="cd">--:--:--</div>
-      <div class="hero-sub" id="loc-txt">Loading timings...</div>
+      <div class="hero-sub" id="loc-txt">Srinagar Timings</div>
     </div>
     <div style="font-size:12px;color:var(--muted);margin:0 4px 8px;display:flex;justify-content:space-between">
       <span>Today's Prayers (Tick to Track)</span>
       <span id="p-score" style="font-weight:700;color:var(--primary)">0/5 Done</span>
     </div>
     <div id="plist"></div>
-    <div class="card-col" style="margin-top:14px">
-      <div class="sec-title"><span>🔊 Azaan Sound & Alert</span></div>
-      <select id="az-sel" onchange="setAzaan()">
-        <option value="azan1.mp3">Makkah Azaan (Masjid Al-Haram)</option>
-        <option value="azan2.mp3">Madinah Azaan (Masjid An-Nabawi)</option>
-        <option value="azan15.mp3">Mishary Rashid Alafasy</option>
-      </select>
-      <div class="btn-row">
-        <button type="button" class="btn btn-p" onclick="playAz()">▶ Play Azaan</button>
-        <button type="button" class="btn btn-d" onclick="stopAz()">⏹ Stop</button>
-      </div>
-      <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)">
-        <span>Auto-play Azaan when app is open:</span>
-        <input type="checkbox" id="auto-az" checked style="width:16px;height:16px;accent-color:#0F5C4C">
-      </div>
-      <audio id="az-audio" preload="none"></audio>
-    </div>
   </div>
 
+  <!-- TAB 2: 30 PARA QURAN -->
   <div id="t2" class="t">
     <div class="card-col">
       <div class="sec-title"><span>📖 Quran (30 Paras)</span><span id="bm-badge" style="font-size:11px;background:var(--soft);padding:3px 8px;border-radius:10px">Saved: Para 1</span></div>
       <select id="para-sel" onchange="loadPara()"></select>
-      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">🎧 Audio Tilawat (Mishary Rashid):</div>
-      <audio id="q-audio" controls preload="none"></audio>
       <div id="q-status" style="text-align:center;font-size:13px;color:var(--primary);padding:10px;display:none">Loading Para... ⏳</div>
       <div id="q-box" class="q-box"></div>
     </div>
   </div>
 
+  <!-- TAB 3: TASBEEH & AZKAR -->
   <div id="t3" class="t">
     <div class="card-col">
       <div class="sec-title"><span>📿 Digital Tasbeeh</span></div>
@@ -150,6 +131,7 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
     </div>
   </div>
 
+  <!-- TAB 4: MORE TOOLS -->
   <div id="t4" class="t">
     <div class="card-col" style="border-left:4px solid #D4AF37">
       <div class="sec-title"><span>✨ Aaj Ki Hadith</span></div>
@@ -157,113 +139,3 @@ body.dark .pill{color:#F3D98B;border-color:#F3D98B}
       <button type="button" class="btn btn-wa" onclick="shareWA()">📲 Share on WhatsApp</button>
     </div>
     <div class="card-col">
-      <div class="sec-title"><span>🧭 Qibla Direction Finder</span></div>
-      <button type="button" class="btn btn-p" style="width:100%" onclick="openQibla()">Open Qibla Compass 🧭</button>
-    </div>
-    <div class="pills">
-      <button type="button" class="pill on" onclick="showTool('kalima',this)">6 Kalimas</button>
-      <button type="button" class="pill" onclick="showTool('rabbana',this)">Rabbana Duas</button>
-      <button type="button" class="pill" onclick="showTool('names',this)">99 Names</button>
-      <button type="button" class="pill" onclick="showTool('zakat',this)">Zakat Calc</button>
-    </div>
-    <div id="tool-box" class="card-col"></div>
-    <div class="card-col">
-      <div class="sec-title"><span>📅 Jummah Checklist</span></div>
-      <div class="chk-list">
-        <label><input type="checkbox"> Ghusl karna aur saaf kapde pehenna</label>
-        <label><input type="checkbox"> Surah Al-Kahf ki tilawat karna</label>
-        <label><input type="checkbox"> Kasrat se Durood Sharif padhna</label>
-        <label><input type="checkbox"> Asr aur Maghrib ke darmiyan Dua mangna</label>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="nav">
-  <button type="button" class="on" onclick="g(1,this)"><span>🕌</span>Namaz</button>
-  <button type="button" class="on" onclick="g(2,this)"><span>📖</span>Quran</button>
-  <button type="button" class="on" onclick="g(3,this)"><span>📿</span>Azkar</button>
-  <button type="button" class="on" onclick="g(4,this)"><span>🧭</span>More</button>
-</div>
-<script>
-const H = 'https://';
-if(localStorage.getItem('noor_dark')==='1') document.body.classList.add('dark');
-function toggleDark(){ document.body.classList.toggle('dark'); localStorage.setItem('noor_dark', document.body.classList.contains('dark')?'1':'0'); }
-function g(n,b){ document.querySelectorAll('.t').forEach(x=>x.classList.remove('on')); document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on')); document.getElementById('t'+n).classList.add('on'); b.classList.add('on'); if(n===2&&!document.getElementById('q-box').innerHTML) loadPara(); }
-
-let prayerList=[['Fajr','05:30'],['Dhuhr','12:35'],['Asr','15:45'],['Maghrib','18:10'],['Isha','19:35']], lastPlayedMinute="", todayKey=new Date().toISOString().slice(0,10), tracked=JSON.parse(localStorage.getItem('noor_track_'+todayKey)||'{}');
-function togglePrayerTrack(name){ tracked[name]=!tracked[name]; localStorage.setItem('noor_track_'+todayKey,JSON.stringify(tracked)); updateScore(); }
-function updateScore(){ document.getElementById('p-score').innerText=Object.values(tracked).filter(Boolean).length+'/5 Done'; }
-
-function initPrayers(){
-  fetchPrayerAPI(34.0837,74.7973,"Srinagar (Default)");
-  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>fetchPrayerAPI(p.coords.latitude,p.coords.longitude,"Live Location"),()=>{});
-}
-function fetchPrayerAPI(lat,lon,label){
-  fetch(H+'https://aladhan.com').then(r=>r.json()).then(d=>{
-    const t=d.data.timings, h=d.data.date.hijri;
-    document.getElementById('hijri-date').innerText=h.day+' '+h.month.en+' '+h.year+' AH';
-    document.getElementById('loc-txt').innerText='📍 '+label;
-    prayerList=[['Fajr',t.Fajr.slice(0,5)],['Dhuhr',t.Dhuhr.slice(0,5)],['Asr',t.Asr.slice(0,5)],['Maghrib',t.Maghrib.slice(0,5)],['Isha',t.Isha.slice(0,5)]];
-    updateCountdown();
-  }).catch(()=>{ document.getElementById('loc-txt').innerText="Offline Timings"; });
-}
-function format12(hm){ let [h,m]=hm.split(':').map(Number), a=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+a; }
-function updateCountdown(){
-  const now=new Date(), curMin=now.getHours()+':'+now.getMinutes(); let found=false, nextName='', nextTime=null, html='';
-  prayerList.forEach(([name,hm])=>{
-    let [h,m]=hm.split(':').map(Number), pt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0);
-    if(now.getHours()===h&&now.getMinutes()===m&&now.getSeconds()===0&&lastPlayedMinute!==curMin){ lastPlayedMinute=curMin; if(document.getElementById('auto-az').checked) playAz(); }
-    let isNext=false; if(!found&&pt>now){ found=true; isNext=true; nextName=name; nextTime=pt; }
-    html+=`<div class="card ${isNext?'nx':''}"><div style="display:flex;align-items:center;gap:10px"><input type="checkbox" class="p-chk" ${tracked[name]?'checked':''} onchange="togglePrayerTrack('${name}')"><div><b>${name}</b> ${isNext?'<small style="color:#0F5C4C;font-weight:700">• Next</small>':''}</div></div><div style="font-weight:600">${format12(hm)}</div></div>`;
-  });
-  if(!found){ let [h,m]=prayerList[0][1].split(':').map(Number); nextName=prayerList[0][0]; nextTime=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,h,m,0); }
-  document.getElementById('plist').innerHTML=html; document.getElementById('nn').innerText=nextName; updateScore();
-  let diff=Math.max(0,Math.floor((nextTime-now)/1000));
-  document.getElementById('cd').innerText=String(Math.floor(diff/3600)).padStart(2,'0')+':'+String(Math.floor((diff%3600)/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');
-}
-updateCountdown(); setInterval(updateCountdown,1000); initPrayers();
-
-const azAudio=document.getElementById('az-audio');
-function setAzaan(){ azAudio.src=H+'https://islamcan.com; }
-function playAz(){ if(!azAudio.src) setAzaan(); azAudio.play().catch(()=>alert("Tap screen once to allow audio.")); }
-function stopAz(){ azAudio.pause(); azAudio.currentTime=0; }
-
-const paraSel=document.getElementById('para-sel');
-for(let i=1;i<=30;i++){ let o=document.createElement('option'); o.value=i; o.text='Para (Juz) '+i; paraSel.appendChild(o); }
-const savedPara=localStorage.getItem('noor_last_para')||'1'; paraSel.value=savedPara; document.getElementById('bm-badge').innerText='Saved: Para '+savedPara;
-function loadPara(){
-  const p=paraSel.value; localStorage.setItem('noor_last_para',p); document.getElementById('bm-badge').innerText='Saved: Para '+p;
-  document.getElementById('q-audio').src=H+'cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+p+'.mp3';
-  const box=document.getElementById('q-box'), st=document.getElementById('q-status'); box.innerHTML=''; st.style.display='block';
-  fetch(H+'api.alquran.cloud/v1/juz/'+p+'/quran-uthmani').then(r=>r.json()).then(d=>{ st.style.display='none'; box.innerHTML=d.data.ayahs.map(a=>a.text+' <span class="ayah-num">'+a.numberInSurah+'</span>').join(' '); }).catch(()=>{ st.style.display='none'; box.innerHTML='Check internet connection.'; });
-}
-
-let tCount=Number(localStorage.getItem('noor_tasbeeh')||0); document.getElementById('t-val').innerText=tCount;
-function countT(){ tCount++; document.getElementById('t-val').innerText=tCount; localStorage.setItem('noor_tasbeeh',tCount); if(navigator.vibrate) navigator.vibrate(35); }
-function resetT(){ tCount=0; document.getElementById('t-val').innerText=0; localStorage.setItem('noor_tasbeeh',0); }
-
-const azkarDB={
-  morning:[{ar:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',tr:'Humne subah ki aur Allah ke mulk ne bhi subah ki, aur tamam tareefein Allah ke liye hain.',c:'1 Baar'},{ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',tr:'Allah paak hai aur apni tareef ke saath hai.',c:'100 Baar'}],
-  evening:[{ar:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',tr:'Humne shaam ki aur Allah ke mulk ne bhi shaam ki, aur tamam tareefein Allah ke liye hain.',c:'1 Baar'},{ar:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',tr:'Main Allah ke mukammal kalimaat ki panah mangta hoon har us cheez ke shar se jo Usne paida ki.',c:'3 Baar'}],
-  salah:[{ar:'أَسْتَغْفِرُ اللَّهَ (٣ مرات) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ',tr:'Main Allah se maghfirat mangta hoon (3x). Ae Allah Tu hi salamti dene wala hai aur Tujhi se salamti hai.',c:'Farz Namaz Baad'},{ar:'سُبْحَانَ اللَّهِ (٣٣) ، الْحَمْدُ لِلَّهِ (٣٣) ، اللَّهُ أَكْبَرُ (٣٤)',tr:'SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34.',c:'Tasbeeh-e-Fatima'}],
-  sleep:[{ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',tr:'Ae Allah! Tere hi naam ke saath main sota hoon aur jaagta hoon.',c:'1 Baar'}]
-};
-function showAzkar(cat,btn){
-  if(btn){ btn.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('on')); btn.classList.add('on'); }
-  document.getElementById('azkar-box').innerHTML=(azkarDB[cat]||[]).map(i=>`<div class="zikr-item"><div class="ar" style="text-align:right;direction:rtl;font-size:20px">${i.ar}</div><div style="font-size:12.5px;color:var(--muted);margin:6px 0">${i.tr}</div><span style="font-size:11px;background:var(--soft);color:var(--primary);padding:2px 8px;border-radius:6px;font-weight:600">${i.c}</span></div>`).join('');
-}
-showAzkar('morning');
-
-function showTool(type,btn){
-  if(btn){ btn.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('on')); btn.classList.add('on'); }
-  const box=document.getElementById('tool-box');
-  if(type==='kalima') box.innerHTML='<div class="sec-title"><span>☝️ 6 Kalimas</span></div><div class="zikr-item"><b>1. Tayyibah:</b><div class="ar" style="text-align:right;font-size:19px">لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</div><small style="color:var(--muted)">Allah ke siwa koi mabood nahi, Muhammad ﷺ Allah ke Rasool hain.</small></div><div class="zikr-item"><b>2. Shahadat:</b><div class="ar" style="text-align:right;font-size:19px">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div><small style="color:var(--muted)">Main gawahi deta hoon ki Allah ke siwa koi mabood nahi aur Muhammad ﷺ Uske bande aur Rasool hain.</small></div>';
-  else if(type==='rabbana') box.innerHTML='<div class="sec-title"><span>🤲 Rabbana Duas</span></div><div class="zikr-item"><div class="ar" style="text-align:right;font-size:20px">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><small style="color:var(--muted)">Ae hamare Rabb! Hamein duniya aur aakhirat mein bhalai de aur aag ke azaab se bacha. (2:201)</small></div><div class="zikr-item"><div class="ar" style="text-align:right;font-size:20px">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</div><small style="color:var(--muted)">Ae hamare Rabb! Humse qubool farma, beshak Tu hi sab kuch sunne aur jaanne wala hai. (2:127)</small></div>';
-  else if(type==='names'){
-    const names=[['الرَّحْمَنُ','Ar-Rahman','Sabse Meherban'],['الرَّحِيمُ','Ar-Raheem','Nihayat Reham Wala'],['الْمَلِكُ','Al-Malik','Asli Badshah'],['الْقُدُّوسُ','Al-Quddus','Har Aib Se Paak'],['السَّلَامُ','As-Salam','Salamti Dene Wala'],['الْغَفَّارُ','Al-Ghaffar','Bakhshne Wala']];
-    box.innerHTML='<div class="sec-title"><span>✨ Asma-ul-Husna</span></div><div class="grid-99">'+names.map(n=>`<div class="box-99"><div class="ar" style="font-size:21px;color:var(--primary)">${n[0]}</div><b style="font-size:12.5px">${n[1]}</b><div style="font-size:11px;color:var(--muted)">${n[2]}</div></div>`).join('')+'</div>';
-  } else if(type==='zakat') box.innerHTML='<div class="sec-title"><span>💰 Zakat Calculator (2.5%)</span></div><input type="number" id="z-amt" placeholder="Total savings (e.g. 100000)"><button type="button" class="btn btn-p" style="width:100%" onclick="calcZ()">Calculate</button><div id="z-res" style="margin-top:10px;font-weight:700;text-align:center;color:var(--primary)"></div>';
-}
-showTool('kalima');
-
