@@ -7,9 +7,9 @@
 :root{--bg:#F4F9F6;--c:#FFF;--g:#0D5C3E;--gl:#E6F4EE;--t:#1E293B;--m:#64748B;--b:#D1E5DC}
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--t);max-width:480px;margin:0 auto;padding-bottom:80px;border-x:1px solid var(--b)}
-.ar{font-family:serif;direction:rtl;font-size:22px;text-align:right;color:var(--g);margin:6px 0;line-height:1.8}
+.ar{font-family:serif;direction:rtl;font-size:21px;text-align:right;color:var(--g);margin:6px 0;line-height:1.8}
 #w{position:fixed;inset:0;max-width:480px;margin:0 auto;background:linear-gradient(#FFF,#E6F4EE);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
-.btn{margin-top:20px;background:var(--g);color:#fff;border:none;padding:12px 32px;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer}
+.btn{margin-top:18px;background:var(--g);color:#fff;border:none;padding:12px 30px;border-radius:25px;font-size:15px;font-weight:700}
 header{background:var(--g);color:#fff;padding:16px;border-radius:0 0 18px 18px;display:flex;justify-content:space-between;align-items:center}
 .tab{display:none;padding:14px}.tab.act{display:block}
 .hero{background:var(--g);color:#fff;border-radius:16px;padding:18px;text-align:center;margin-bottom:12px}
@@ -76,57 +76,30 @@ nav button.act{color:var(--g)}
 </nav>
 
 <script>
-function go(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
-function mk(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx)e.textContent=tx;return e}
+const $=id=>document.getElementById(id),mk=(t,c,x)=>{let e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function go(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));$(id).classList.add('act');b.classList.add('act')}
 
-document.getElementById('rem').textContent="“Indeed, with hardship comes ease.” (Quran 94:6)";
+$('rem').textContent="“Indeed, with hardship comes ease.” (Quran 94:6)";
 
-var pt=[{n:"Fajr",h:6,m:4,s:"6:04 AM"},{n:"Sunrise",h:7,m:34,s:"7:34 AM"},{n:"Dhuhr",h:12,m:33,s:"12:33 PM"},{n:"Asr",h:15,m:14,s:"3:14 PM"},{n:"Maghrib",h:17,m:31,s:"5:31 PM"},{n:"Isha",h:19,m:1,s:"7:01 PM"}];
-var pl=document.getElementById('pl');
-pt.forEach(p=>{var r=mk('div','card row');r.id='p-'+p.n;r.appendChild(mk('b','',p.n));var b=mk('b','',p.s);b.style.color='var(--g)';r.appendChild(b);pl.appendChild(r)});
+const pt=[{n:"Fajr",h:6,m:4,s:"6:04 AM"},{n:"Sunrise",h:7,m:34,s:"7:34 AM"},{n:"Dhuhr",h:12,m:33,s:"12:33 PM"},{n:"Asr",h:15,m:14,s:"3:14 PM"},{n:"Maghrib",h:17,m:31,s:"5:31 PM"},{n:"Isha",h:19,m:1,s:"7:01 PM"}];
+pt.forEach(p=>{let r=mk('div','card row');r.id='p-'+p.n;r.appendChild(mk('b','',p.n));let b=mk('b','',p.s);b.style.color='var(--g)';r.appendChild(b);$('pl').appendChild(r)});
 
-setInterval(()=>{
-  var now=new Date(),np=pt.at(0),nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(6,4,0,0);
-  for(var i=0;i<pt.length;i++){if(pt.at(i).n==='Sunrise')continue;var d=new Date();d.setHours(pt.at(i).h,pt.at(i).m,0,0);if(d>now){np=pt.at(i);nt=d;break}}
-  document.querySelectorAll('.row').forEach(x=>x.classList.remove('on'));var el=document.getElementById('p-'+np.n);if(el)el.classList.add('on');
-  document.getElementById('np').textContent=np.n;var df=nt-now;
-  document.getElementById('tm').textContent='-'+String(Math.floor(df/36e5)).padStart(2,'0')+':'+String(Math.floor(df/6e4%60)).padStart(2,'0')+':'+String(Math.floor(df/1e3%60)).padStart(2,'0');
-},1000);
+function tick(){
+  let now=new Date(),np=pt.at(0),nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(6,4,0,0);
+  for(let p of pt){if(p.n==='Sunrise')continue;let d=new Date();d.setHours(p.h,p.m,0,0);if(d>now){np=p;nt=d;break}}
+  document.querySelectorAll('.row').forEach(x=>x.classList.remove('on'));if($('p-'+np.n))$('p-'+np.n).classList.add('on');
+  $('np').textContent=np.n;let df=nt-now;
+  $('tm').textContent='-'+String(Math.floor(df/36e5)).padStart(2,'0')+':'+String(Math.floor(df/6e4%60)).padStart(2,'0')+':'+String(Math.floor(df/1e3%60)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
 
-var hd=[
-{a:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",e:"Actions are judged by intentions.",r:"Bukhari 1"},
-{a:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",e:"The best among you learn the Quran and teach it.",r:"Bukhari 5027"},
-{a:"الدِّينُ النَّصِيحَةُ",e:"Religion is sincerity.",r:"Muslim 55"},
-{a:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",e:"Love for your brother what you love for yourself.",r:"Bukhari 13"},
-{a:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",e:"A good word is charity.",r:"Bukhari 2989"},
-{a:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",e:"Smiling at your brother is charity.",r:"Tirmidhi 1956"},
-{a:"مَنْ صَمَتَ نَجَا",e:"Whoever remains silent is saved.",r:"Tirmidhi 2501"},
-{a:"الطُّهُورُ شَطْرُ الإِيمَانِ",e:"Cleanliness is half of faith.",r:"Muslim 223"},
-{a:"لَا تَغْضَبْ",e:"Do not become angry.",r:"Bukhari 6116"},
-{a:"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ",e:"He who shows no mercy will be shown none.",r:"Bukhari 6013"},
-{a:"الدُّعَاءُ هُوَ الْعِبَادَةُ",e:"Dua is the essence of worship.",r:"Tirmidhi 3372"},
-{a:"يَسِّرُوا وَلاَ تُعَسِّرُوا",e:"Make things easy and not difficult.",r:"Bukhari 69"},
-{a:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا",e:"Seeking knowledge eases the path to Paradise.",r:"Muslim 2699"},
-{a:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",e:"A Muslim keeps others safe from his tongue and hand.",r:"Bukhari 10"},
-{a:"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ",e:"Fear Allah wherever you are.",r:"Tirmidhi 1987"},
-{a:"إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ",e:"Allah is Beautiful and loves beauty.",r:"Muslim 91"},
-{a:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",e:"Charity never decreases wealth.",r:"Muslim 2588"},
-{a:"أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا",e:"Most beloved deeds are those done consistently.",r:"Bukhari 6464"},
-{a:"الْغِنَى غِنَى النَّفْسِ",e:"True richness is richness of the soul.",r:"Bukhari 6446"},
-{a:"الدُّنْيَا سِجْنُ الْمُؤْمِنِ",e:"This world is a prison for the believer.",r:"Muslim 2956"}
-];
-var hl=document.getElementById('hl');
-hd.forEach((h,i)=>{var c=mk('div','card');c.appendChild(mk('span','tag','Hadith #'+(i+1)));c.appendChild(mk('div','ar',h.a));c.appendChild(mk('p','',h.e));var s=mk('small','',h.r);s.style.color='var(--g)';c.appendChild(s);hl.appendChild(c)});
+const hd="إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ|Actions are judged by intentions.|Bukhari 1;خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ|Best among you learn Quran and teach it.|Bukhari 5027;الدِّينُ النَّصِيحَةُ|Religion is sincerity.|Muslim 55;لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ|Love for your brother what you love for yourself.|Bukhari 13;الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ|A good word is charity.|Bukhari 2989;تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ|Smiling at your brother is charity.|Tirmidhi 1956;مَنْ صَمَتَ نَجَا|Whoever remains silent is saved.|Tirmidhi 2501;الطُّهُورُ شَطْرُ الإِيمَانِ|Cleanliness is half of faith.|Muslim 223;لَا تَغْضَبْ|Do not become angry.|Bukhari 6116;مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ|He who shows no mercy will be shown none.|Bukhari 6013;الدُّعَاءُ هُوَ الْعِبَادَةُ|Dua is the essence of worship.|Tirmidhi 3372;يَسِّرُوا وَلاَ تُعَسِّرُوا|Make things easy and not difficult.|Bukhari 69;مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا|Seeking knowledge eases path to Paradise.|Muslim 2699;الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ|A Muslim keeps others safe from tongue and hand.|Bukhari 10;اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ|Fear Allah wherever you are.|Tirmidhi 1987;إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ|Allah is Beautiful and loves beauty.|Muslim 91;مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ|Charity never decreases wealth.|Muslim 2588;أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا|Most beloved deeds are those done consistently.|Bukhari 6464;الْغِنَى غِنَى النَّفْسِ|True richness is richness of the soul.|Bukhari 6446;الدُّنْيَا سِجْنُ الْمُؤْمِنِ|This world is a prison for the believer.|Muslim 2956".split(';');
+hd.forEach((x,i)=>{let p=x.split('|'),c=mk('div','card');c.appendChild(mk('span','tag','Hadith #'+(i+1)));c.appendChild(mk('div','ar',p.at(0)));c.appendChild(mk('p','',p.at(1)));let s=mk('small','',p.at(2));s.style.color='var(--g)';c.appendChild(s);$('hl').appendChild(c)});
 
-var c=+(localStorage.getItem('tc')||0);document.getElementById('cnt').textContent=c;
-function addT(){document.getElementById('cnt').textContent=++c;localStorage.setItem('tc',c)}
-function rstT(){c=0;document.getElementById('cnt').textContent=0;localStorage.setItem('tc',0)}
+let c=+(localStorage.getItem('tc')||0);$('cnt').textContent=c;
+function addT(){$('cnt').textContent=++c;localStorage.setItem('tc',c)}
+function rstT(){c=0;$('cnt').textContent=0;localStorage.setItem('tc',0)}
 
-var az=[
-{t:"Protection (3x)",a:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ",e:"In the Name of Allah, with Whose Name nothing can cause harm."},
-{t:"Istighfar",a:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",e:"I seek forgiveness from Allah the Almighty and repent to Him."},
-{t:"Contentment (3x)",a:"رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا",e:"I am pleased with Allah as my Lord and Islam as my religion."}
-];
-var al=document.getElementById('al');
-az.forEach(x=>{var d=mk('div','card');d.appendChild(mk('span','tag',x.t));d.appendChild(mk('div','ar',x.a));d.appendChild(mk('p','',x.e));al.appendChild(d)});
+const az="Protection (3x)|بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ|In the Name of Allah, nothing can cause harm.;Istighfar|أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ|I seek forgiveness from Allah and repent to Him.;Contentment (3x)|رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا|I am pleased with Allah as my Lord and Islam as my religion.".split(';');
+az.forEach(x=>{let p=x.split('|'),d=mk('div','card');d.appendChild(mk('span','tag',p.at(0)));d.appendChild(mk('div','ar',p.at(1)));d.appendChild(mk('p','',p.at(2)));$('al').appendChild(d)});
 
